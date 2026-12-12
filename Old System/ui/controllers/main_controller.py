@@ -94,7 +94,7 @@ def show_weather(self, data):
     """Update the main-window labels from the API response."""
     try:
         conditions = get_current_conditions(data["current"])
-        forecast_entries = get_forecast_entires(data["forecast"])
+        forecast_entries = get_forecast_entries(data["forecast"])
     except (KeyError, ValueError) as error:
         show_weather_error(self, str(error))
         return
