@@ -1,21 +1,17 @@
 # Standard library imports
-import sys
+import sys, os, requests
 
 # Third-party imports
 from PyQt6.QtWidgets import QApplication
 
 # Local library imports
-from ui.app_theme import load_fonts, load_stylesheet
-from ui.windows.main_window import Main_Window
+from ui.windows.main_window import MainWindow
 
 def main():
-    """Final Project: A Weather API Application that gets API data to show real-time weather."""
+    """Starting function for every program."""
     app = QApplication(sys.argv)
 
-    load_fonts()
-    load_stylesheet(app)
-
-    window = Main_Window()
+    window = MainWindow()
     window.show()
 
     sys.exit(app.exec())

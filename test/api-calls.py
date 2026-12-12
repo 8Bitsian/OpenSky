@@ -154,12 +154,14 @@ class WeatherWindow(QWidget):
         self.resize(460, 320)
         self.worker = None
 
+        # Set settings
         self.settings = QSettings("YourName", "DesktopWeather")
         self.unit_mode = self.settings.value("units", "metric")
 
         self.theme_mode = self.settings.value("theme", "light")
         self.apply_theme(self.theme_mode)
 
+        # Button row
         self.theme_button = QPushButton("Change Theme")
         self.theme_button.clicked.connect(self.app_theme)
 
@@ -174,6 +176,7 @@ class WeatherWindow(QWidget):
         button_row.addWidget(self.fetch_button)
         button_row.addWidget(self.settings_button)
 
+        # Current weather
         self.current_weather_image = images.create_current_weather_image(self, "drizzle.svg")
         self.current_weather_image.setFixedSize(64, 64)
 
@@ -184,6 +187,7 @@ class WeatherWindow(QWidget):
         current_row.addWidget(self.current_weather_image)
         current_row.addWidget(self.current_label, 1)
 
+        # Five-day forecast
         self.forecast_list = QListWidget()
         self.forecast_list.setIconSize(QSize(32,32))
 
