@@ -1,6 +1,6 @@
 # Third-party imports
 from PyQt6.QtCore import QSize, QSettings
-from PyQt6.QtWidgets import QWidget, QListWidget
+from PyQt6.QtWidgets import QMainWindow, QWidget, QListWidget
 
 # Local library imports
 from ui.controllers.main_controller import (switch_theme,
@@ -19,7 +19,7 @@ from ui.widgets.labels import (create_app_title,
 
 from ui.layouts.layouts import create_main_layout
 
-class MainWindow(QWidget):
+class MainWindow(QMainWindow):
     """Creates main application window."""
     def __init__(self):
         super().__init__()
@@ -82,7 +82,7 @@ class MainWindow(QWidget):
         main_widgets = {
             "main_title": self.main_title,
             "theme_button": self.theme_button,
-            "setting_button": self.settings_button,
+            "settings_button": self.settings_button,
             "weather_image": self.current_weather_image,
             "city_title": self.city_name_label,
             "main_temp": self.main_temp_label,

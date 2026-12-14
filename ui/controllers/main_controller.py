@@ -4,8 +4,13 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 # Local-library imports
-import ui.widgets.images
+from ui.widgets.images import (
+    get_icon_path,
+    load_icon,
+    weather_icon_filename
+)
 from ui.dialogs.settings_window import SettingsWindow
+from services.weather_worker import WeatherWorker
 
 # Third-party imports
 from PyQt6.QtWidgets import ( 
@@ -27,7 +32,7 @@ def apply_theme(self, theme_name):
     self.theme_mode = theme_name
     self.settings.setValue("theme", theme_name)
 
-def app_theme(self):
+def switch_theme(self):
     next_theme = "dark" if self.theme_mode == "light" else "light"
     self.apply_theme(next_theme)
 
@@ -82,9 +87,9 @@ def show_weather(self, current, forecast):
     now = datetime.now(timezone.utc).timestamp()
     is_day = current["sys"]["sunrise"] <= now < current["sys"]["sunset"]
 
-    filename = images.weather_icon_filename(condition, is_day)
+    filename = weather_icon_filename(condition, is_day)
     self.current_weather_image.load(
-        str(images.get_icon_path(filename))        
+        str(get_icon_path(filename))        
     )
 
     unit = self.temperature_unit()    
@@ -123,8 +128,8 @@ def show_weather(self, current, forecast):
         forecast_condition, forecast_is_day = Counter(day["icons"]).most_common(1)[0][0]
         display_condition = forecast_condition.capitalize()
 
-        filename = images.weather_icon_filename(forecast_condition, forecast_is_day)
-        icon = images.load_icon(filename)
+        filename = weather_icon_filename(forecast_condition, forecast_is_day)
+        icon = load_icon(filename)
 
         row_text = (
             f"{date.strftime('%a %b-%d')}   "

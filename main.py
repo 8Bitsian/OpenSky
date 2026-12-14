@@ -1,5 +1,5 @@
 # Standard library imports
-import sys, os, requests
+import sys
 
 # Third-party imports
 from PyQt6.QtWidgets import QApplication

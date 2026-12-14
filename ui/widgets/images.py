@@ -9,7 +9,7 @@ from PyQt6.QtSvgWidgets import QSvgWidget
 
 # Global variables
 PROJECT_DIR = Path(__file__).resolve().parents[2]
-ICON_DIR = PROJECT_DIR / "OpenSky" / "test" / "resources" / "icons" / "dark"
+ICON_DIR = PROJECT_DIR / "resources" / "icons" / "dark"
 
 # Add switch in icon directory pathway if theme is light or dark
 

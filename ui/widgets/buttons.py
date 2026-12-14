@@ -39,16 +39,18 @@ def create_city_submit(parent, on_submit_click=None):
     """Create the city input submit button to enter the city name."""
     return create_button(parent, "city_submit_button", on_submit_click, "Submit")
 
-def create_temp_unit_preference(parent, on_unit_change=None):
+def create_unit_preference(parent, on_unit_change=None):
     """ Create the temperature-unit button groups and its radio buttons."""
     # Create button objects
     celsius = create_radio_button(parent, "celsius_button", "Celsius")
     fahrenheit = create_radio_button(parent, "fahrenheit_button", "Fahrenheit")
+    rankine = create_radio_button(parent, "rankine_button", "Rankine")
 
     # Create button group
     group = QButtonGroup(parent)
     group.addButton(celsius, 0)     # 0 = Metric
     group.addButton(fahrenheit, 1)  # 1 = Imperial
+    group.addButton(rankine, 2)     # 2 = Standard
 
     # Connect the button group to a module when clicked
     if on_unit_change is not None:
