@@ -8,9 +8,9 @@ from ui.layouts.main_layout import (create_nav_bar_layout,
                                     create_fiveday_layout)
 
 from ui.layouts.settings_layout import (create_navbar_layout,
-                                      create_api_key_layout,
-                                      create_city_name_layout,
-                                      create_unit_button_layout)
+                                        create_input_form_layout,
+                                        create_unit_button_layout,
+                                        create_settings_button_layout)
 
 def create_main_layout(parent, widgets):
     """
@@ -61,28 +61,30 @@ def create_settings_layout(parent, widgets):
         0 - dialog_title label object
 
         1 - api_textbox lineedit (textbox) object
-        2 - api_submit button object
+        2 - city_textbox lineedit object
 
-        3 - city_textbox lineedit object
-        4 - city_submit button object
+        3 - celsius (metric) button object
+        4 - fahrenheit (imperial) button object
+        5 - rankine (standard) button object
 
-        5 - temp_units button object
+        6 - save button object
+        7 - cancel button object
     """
     # Create a vertical layout manager for the main layout of the app
-    setting_layout = QVBoxLayout()
+    setting_layout = QVBoxLayout(parent)
     setting_layout.setAlignment(Qt.AlignmentFlag.AlignTop)
 
     # Add the settings title to the settings layout manager
     setting_layout.addLayout(create_navbar_layout(widgets))
 
     # Add the current forecast to the settings layout manager
-    setting_layout.addLayout(create_api_key_layout(widgets))
+    setting_layout.addLayout(create_input_form_layout(widgets))
 
     # Add the next five-day forecast to the settings layout manager
-    setting_layout.addLayout(create_city_name_layout(widgets))
+    setting_layout.addLayout(create_unit_button_layout(widgets))
 
     # Add the current detailed forecast to the settings layout manager
-    setting_layout.addLayout(create_unit_button_layout(widgets))
+    setting_layout.addLayout(create_settings_button_layout(widgets))
 
     # Set the layout manager to organize widgets
     parent.setLayout(setting_layout)

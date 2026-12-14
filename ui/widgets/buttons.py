@@ -1,5 +1,10 @@
 # Third party imports
-from PyQt6.QtWidgets import QButtonGroup, QPushButton, QRadioButton
+from PyQt6.QtWidgets import (
+    QButtonGroup,
+    QDialogButtonBox,
+    QPushButton,
+    QRadioButton
+)
 
 def create_button(parent, object_name, on_click=None, text=""):
     """Create a button object w/specific parameters"""
@@ -39,24 +44,44 @@ def create_city_submit(parent, on_submit_click=None):
     """Create the city input submit button to enter the city name."""
     return create_button(parent, "city_submit_button", on_submit_click, "Submit")
 
-def create_unit_preference(parent, on_unit_change=None):
-    """ Create the temperature-unit button groups and its radio buttons."""
-    # Create button objects
-    celsius = create_radio_button(parent, "celsius_button", "Celsius")
-    fahrenheit = create_radio_button(parent, "fahrenheit_button", "Fahrenheit")
-    rankine = create_radio_button(parent, "rankine_button", "Rankine")
+def create_celsius_button(parent):
+    """ Create the celsius unit radio button."""
+    return create_radio_button(parent, "celsius_button", "Celsius")
+
+def create_fahrenheit_button(parent):
+    """ Create the fahrenheit unit radio button."""
+    return create_radio_button(parent, "fahrenheit_button", "Fahrenheit")
+
+def create_rankine_button(parent):
+    """ Create the rankine unit radio button."""
+    return create_radio_button(parent, "rankine_button", "Rankine")
+
+def create_unit_group(parent, buttons, on_unit_change=None):
+    """ Create the temperature-unit radio button group."""
 
     # Create button group
     group = QButtonGroup(parent)
-    group.addButton(celsius, 0)     # 0 = Metric
-    group.addButton(fahrenheit, 1)  # 1 = Imperial
-    group.addButton(rankine, 2)     # 2 = Standard
+    group.setExclusive(True)
+
+    unit_ids = {
+        "metric": 0,
+        "imperial": 1,
+        "standard": 2,
+    }
+
+    for unit, button in buttons.items():
+        group.addButton(button, unit_ids[unit])
 
     # Connect the button group to a module when clicked
     if on_unit_change is not None:
         group.idClicked.connect(on_unit_change)
 
-    # Default to Celsius
-    celsius.setChecked(True)
+    return group
 
-    return (group, fahrenheit, celsius)
+def create_settings_dialog_buttons(parent):
+    """Create Save and Cancel buttons for a settings dialog window."""
+    return QDialogButtonBox(
+        QDialogButtonBox.StandardButton.Save
+        | QDialogButtonBox.StandardButton.Cancel,
+        parent,
+    )

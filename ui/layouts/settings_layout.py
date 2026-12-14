@@ -1,6 +1,6 @@
 # Third party imports
-from PyQt6.QtWidgets import QVBoxLayout, QHBoxLayout
 from PyQt6.QtCore import Qt
+from PyQt6.QtWidgets import QFormLayout, QHBoxLayout, QVBoxLayout
 
 # Global variables
 CENTER = Qt.AlignmentFlag.AlignCenter
@@ -15,7 +15,7 @@ def add_widgets(layout, widgets, *names, alignment=None):
             layout.addWidget(widget, alignment)
 
 def create_navbar_layout(widgets):
-    """Call the add_widgets function to create a horizontal layout manager for a navigation bar."""
+    """Call the add_widgets() function to create a horizontal layout manager for a navigation bar."""
     # Create a horizontal layout manager for the navigation bar
     nav_bar = QHBoxLayout()
     
@@ -25,44 +25,36 @@ def create_navbar_layout(widgets):
     # Add the navigation bar to the settings layout manager
     return nav_bar
 
-def create_api_key_layout(widgets):
-    """Call the add_widgets function to create a horizontal layout manager for the api key input."""
-    # Create a horizontal layout manager for the navigation bar
-    api_key = QHBoxLayout()
-    
-    # Create API key line edit (textbox) object
-    api_key.addWidget(widgets["api_textbox"])
+def create_input_form_layout(widgets):
+    """Call the add_widgets() function to create a form layout manager for the api key and city name input."""
+    # Create a form layout manager for the input layout bar
+    fields = QFormLayout()
 
-    # Create API key sumbit button object
-    api_key.addWidget(widgets["api_submit"])
+    fields.addRow("  API key: ", widgets["api_input"])
+    fields.addRow("City name: ", widgets["city_input"])
 
-    # Add the API key input layout to the settings layout manager
-    return api_key
-
-def create_city_name_layout(widgets):
-    """Call the add_widgets function to create a horizontal layout manager for the city name input."""
-    # Create a horizontal layout manager for the navigation bar
-    city_name = QHBoxLayout()
-    
-    # Create city name line edit (textbox) object
-    city_name.addWidget(widgets["city_textbox"])
-
-    # Create city name sumbit button object
-    city_name.addWidget(widgets["city_submit"])
-
-    # Add the city name input layout to the settings layout manager
-    return city_name
+    return fields
 
 def create_unit_button_layout(widgets):
-    """Call the add_widgets function to create a horizontal layout manager for the temeprature unit."""
-    # Create a horizontal layout manager for the navigation bar
+    """Call the add_widgets() function to create a horizontal layout manager for the temeprature unit."""
+    # Create a horizontal layout manager for the unit buttons bar
     unit_buttons = QHBoxLayout()
     
     # Create settings dialog box title label object
-    unit_buttons.addWidget(widgets["celsius_button"])
-
-    # Create settings dialog box title label object
-    unit_buttons.addWidget(widgets["fahrenheit_button"])
-
-    # Add the navigation bar to the settings layout manager
+    for unit in ("metric", "imperial", "standard"):
+        button = widgets["unit_buttons"].get(unit)
+        if button is not None:
+            unit_buttons.addWidget(button)
+    
+    # Add the unit buttons to the settings layout manager
     return unit_buttons
+
+def create_settings_button_layout(widgets):
+    """Call the add_widgets() function to create a horizontal layout manager for the save and cancel buttons."""
+    # Create a horizontal layout manager for the settings buttons bar
+    settings_buttons = QHBoxLayout()
+
+    settings_buttons.addWidget(widgets["dialog_buttons"])
+
+    # Add the settings buttons to the settings layout manager
+    return settings_buttons
