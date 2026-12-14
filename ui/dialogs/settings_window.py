@@ -40,7 +40,7 @@ class SettingsWindow(QDialog):
         self.setWindowTitle("OpenSky - Settings")
         # Image sourced from https://feathericons.com/
         self.setWindowIcon(load_icon("drizzle.svg"))
-        self.resize(275, 150)
+        self.resize(250, 150)
 
         # Set basic settings values, automatic light mode and metric
 
@@ -57,6 +57,9 @@ class SettingsWindow(QDialog):
 
         # Create city name line edit field object
         self.city_input = create_city_input(central_widget)
+
+        self.api_input.setText(str(settings.value("api_key", "") or ""))
+        self.city_input.setText(str(settings.value("city", "") or ""))
 
         # Create the second row of objects (unit buttons row)
         # Put it in a horizontal box layout

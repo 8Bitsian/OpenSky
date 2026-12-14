@@ -16,9 +16,9 @@ def create_textbox(parent, object_name, text="", password=False):
     return textbox
 
 def create_city_input(parent):
-    """Create the city input textbox"""
+    """Create the city input textbox."""
     return create_textbox(parent, "city_input", "Enter City Name")
 
 def create_api_input(parent):
-    """Create the app title label for the program."""
-    return create_textbox(parent, "api_key_input", "Enter OpenWeather API Key", password=True)
+    """Create the api key input textbox."""
+    return create_textbox(parent, "api_input", "Enter OpenWeather API Key", password=True)
