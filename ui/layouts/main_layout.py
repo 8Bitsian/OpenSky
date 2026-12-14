@@ -53,21 +53,26 @@ def create_forecast_layout(widgets):
     return current_forecast
 
 def create_fiveday_layout(widgets):
-    """Create a horizontal layout manager for the next five-day forecast."""
-    # Create a horizontal layout manager for the row of all 5 daily forecast tiles
-    forecast_row = QHBoxLayout()
-    forecast_row.setSpacing(10)
+    """Create a vertical layout manager for the next five-day forecast."""
+    forecast_layout = QVBoxLayout()
+    forecast_layout.addWidget(widgets["forecast_list"])
+    return forecast_layout
 
-    for index in range(5):
-        # Create a grid layout manager for the individual forecast tiles
-        tile = QGridLayout()
-        tile.setSpacing(5)
+    # """Create a horizontal layout manager for the next five-day forecast."""
+    # # Create a horizontal layout manager for the row of all 5 daily forecast tiles
+    # forecast_row = QHBoxLayout()
+    # forecast_row.setSpacing(10)
 
-        tile.addWidget(widgets["forecast_day"][index], 0, 0, alignment=CENTER)
-        tile.addWidget(widgets["forecast_week"][index], 0, 1, alignment=CENTER)
-        tile.addWidget(widgets["forecast_image"][index], 1, 0, alignment=CENTER)
-        tile.addWidget(widgets["forecast_temp"][index], 1, 1, alignment=CENTER)
+    # for index in range(5):
+    #     # Create a grid layout manager for the individual forecast tiles
+    #     tile = QGridLayout()
+    #     tile.setSpacing(5)
 
-        forecast_row.addLayout(tile)
+    #     tile.addWidget(widgets["forecast_day"][index], 0, 0, alignment=CENTER)
+    #     tile.addWidget(widgets["forecast_week"][index], 0, 1, alignment=CENTER)
+    #     tile.addWidget(widgets["forecast_image"][index], 1, 0, alignment=CENTER)
+    #     tile.addWidget(widgets["forecast_temp"][index], 1, 1, alignment=CENTER)
 
-    return forecast_row
+    #     forecast_row.addLayout(tile)
+
+    # return forecast_row
