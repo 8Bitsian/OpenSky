@@ -52,9 +52,9 @@ def create_fahrenheit_button(parent):
     """ Create the fahrenheit unit radio button."""
     return create_radio_button(parent, "fahrenheit_button", "Fahrenheit")
 
-def create_rankine_button(parent):
-    """ Create the rankine unit radio button."""
-    return create_radio_button(parent, "rankine_button", "Rankine")
+def create_kelvin_button(parent):
+    """ Create the kelvin unit radio button."""
+    return create_radio_button(parent, "kelvin_button", "Kelvin")
 
 def create_unit_group(parent, buttons, on_unit_change=None):
     """ Create the temperature-unit radio button group."""

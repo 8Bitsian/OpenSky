@@ -21,7 +21,7 @@ from ui.widgets.labels import create_dialog_title
 
 from ui.widgets.buttons import (create_celsius_button,
                                 create_fahrenheit_button,
-                                create_rankine_button,
+                                create_kelvin_button,
                                 create_unit_group,
                                 create_settings_dialog_buttons)
 
@@ -64,31 +64,18 @@ class SettingsWindow(QDialog):
         # Create the radio button objects
         self.c_unit_button = create_celsius_button(central_widget)
         self.f_unit_button = create_fahrenheit_button(central_widget)
-        self.r_unit_button = create_rankine_button(central_widget)
+        self.k_unit_button = create_kelvin_button(central_widget)
 
         self.unit_options = {
             "metric": self.c_unit_button,
             "imperial": self.f_unit_button,
-            "standard": self.r_unit_button,
-        }
-
-        unit_by_id = {
-            0: "metric",
-            1: "imperial",
-            2: "standard",
+            "standard": self.k_unit_button,
         }
 
         self.unit_group = create_unit_group(
             central_widget,
-            self.unit_options,
-            on_unit_change=lambda button_id: self.set_unit(unit_by_id[button_id])
+            self.unit_options
         )
-
-        self.unit_mode = settings.value("units", "metric")
-        if self.unit_mode in self.unit_options:
-            self.unit_mode = "metric"
-
-        self.unit_options[self.unit_mode].setChecked(True)
 
         # Create the third row of objects (commit buttons row)
         # Put it in a horizontal box layout
@@ -100,16 +87,20 @@ class SettingsWindow(QDialog):
             dialog=self,
         )
 
-        if self.controller.unit_mode in self.unit_options:
-            self.unit_options[self.controller.unit_mode].setChecked(True)
-        else:
-            self.controller.unit_mode = "metric"
-            self.unit_options["metric"].setChecked(True)
+        unit_by_id = {
+            0: "metric",
+            1: "imperial",
+            2: "standard"
+        }
 
-        unit_by_id = {0: "metric", 1: "imperial", 2: "standard"}
         self.unit_group.idClicked.connect(
             lambda button_id: self.controller.set_units(unit_by_id[button_id])
         )
+
+        if self.controller.unit_mode not in self.unit_options:
+            self.controller.unit_mode = "metric"
+
+        self.unit_options[self.controller.unit_mode].setChecked(True)
 
         self.dialog_buttons = create_settings_dialog_buttons(self)
         self.dialog_buttons.accepted.connect(self.controller.save_settings)

@@ -65,7 +65,7 @@ def create_settings_layout(parent, widgets):
 
         3 - celsius (metric) button object
         4 - fahrenheit (imperial) button object
-        5 - rankine (standard) button object
+        5 - kelvin (standard) button object
 
         6 - save button object
         7 - cancel button object
