@@ -42,11 +42,10 @@ class SettingsWindow(QDialog):
         self.setWindowIcon(load_icon("drizzle.svg"))
         self.resize(250, 150)
 
-        # Set basic settings values, automatic light mode and metric
-
         # Create a generic widget for the layout manager
         central_widget = QWidget(self)
         
+        # Create settings window title label object
         self.dialog_title = create_dialog_title(central_widget)
 
         # Create the first row of objects (text field row)

@@ -85,3 +85,6 @@ def create_settings_dialog_buttons(parent):
         | QDialogButtonBox.StandardButton.Cancel,
         parent,
     )
+
+def create_fetch_button(parent):
+    return create_button(parent, "fetch_button", text="Refresh")

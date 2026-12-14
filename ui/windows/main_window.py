@@ -1,16 +1,16 @@
 # Third-party imports
-from PyQt6.QtCore import QSize, QSettings
+from PyQt6.QtCore import QSize, QSettings, QTimer
 from PyQt6.QtWidgets import QMainWindow, QWidget, QListWidget
 
 # Local library imports
-from ui.controllers.main_controller import (switch_theme,
-                                            open_settings)
+from ui.controllers.main_controller import MainController
 
 from ui.widgets.images import (load_icon,
                                create_current_weather_image)
 
 from ui.widgets.buttons import (create_theme_button,
-                                create_settings_button)
+                                create_settings_button,
+                                create_fetch_button)
 
 from ui.widgets.labels import (create_app_title,
                                create_city_name,
@@ -29,16 +29,12 @@ class MainWindow(QMainWindow):
         self.resize(400, 800)
         # Image sourced from https://feathericons.com/
         self.setWindowIcon(load_icon("drizzle.svg"))
-        self.worker = None
         
         # Basic settings window 
         self.settings = QSettings("YourName", "DesktopWeather")
-
-        # Set basic settings values, automatic light mode and metric
         
         # Create a generic widget for the layout manager
         central_widget = QWidget(self)
-        self.setCentralWidget(central_widget)
         
         # Create the first row of objects (button row)
         # Put it in a horizontal box layout
@@ -48,22 +44,19 @@ class MainWindow(QMainWindow):
 
         # Create theme button object
         self.theme_button = create_theme_button(central_widget)
-        self.theme_button.clicked.connect(
-            lambda checked=False: switch_theme(self)
-        )
 
         # Create settings button object
         self.settings_button = create_settings_button(central_widget)
-        self.settings_button.clicked.connect(
-            lambda checked=False: open_settings(self)
-        )
+
+        # Create fetch button object
+        self.fetch_button = create_fetch_button(central_widget)
 
         # Create the second row of objects (current weather)
         # Put it in a horizontal box layout
 
         # Create main weather-state svg object
-        self.current_weather_image = create_current_weather_image(central_widget, "drizzle.svg")
-        self.current_weather_image.setFixedSize(64, 64)
+        self.current_image = create_current_weather_image(central_widget, "drizzle.svg")
+        self.current_image.setFixedSize(64, 64)
 
         # Create main city name label object
         self.city_name_label = create_city_name(central_widget)
@@ -83,7 +76,8 @@ class MainWindow(QMainWindow):
             "main_title": self.main_title,
             "theme_button": self.theme_button,
             "settings_button": self.settings_button,
-            "weather_image": self.current_weather_image,
+            "fetch_button": self.fetch_button,
+            "current_image": self.current_image,
             "city_title": self.city_name_label,
             "main_temp": self.main_temp_label,
             "main_desc": self.main_desc_label,
@@ -92,3 +86,15 @@ class MainWindow(QMainWindow):
 
         # Apply the main layout manager to main widget dictionary
         create_main_layout(central_widget, main_widgets)
+
+        self.setCentralWidget(central_widget)
+
+        self.controller = MainController(self, self.settings, main_widgets)
+
+        self.fetch_button.clicked.connect(self.controller.fetch_weather)
+        self.theme_button.clicked.connect(self.controller.switch_theme)
+        self.settings_button.clicked.connect(self.controller.open_settings)
+
+        # Fetch automatically when saved API key and city are present
+        if self.settings.value("api_key") and self.settings.value("city"):
+            QTimer.singleShot(0, self.controller.fetch_weather)
