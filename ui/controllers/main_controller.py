@@ -74,7 +74,7 @@ class MainController:
 
     def open_settings(self):
         dialog = SettingsWindow(self.settings, self.window)
-        if dialog.exec() == QDialog.dialogCode.Accepted:
+        if dialog.exec() == QDialog.DialogCode.Accepted:
             self.unit_mode = self.settings.value("units", "metric")
             self.fetch_weather()
 
