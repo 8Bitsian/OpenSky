@@ -1,6 +1,6 @@
 # Third-party imports
-from PyQt6.QtCore import QSize, QSettings, QTimer
-from PyQt6.QtWidgets import QMainWindow, QWidget, QGridLayout
+from PyQt6.QtCore import QSettings, QTimer
+from PyQt6.QtWidgets import QMainWindow, QWidget
 
 # Local library imports
 from ui.controllers.main_controller import MainController
@@ -80,11 +80,11 @@ class MainWindow(QMainWindow):
             "forecast_low": self.forecast_low,
         }
 
+        self.controller = MainController(self, self.settings, main_widgets)
+
         # Apply the main layout manager to main widget dictionary
         create_main_layout(central_widget, main_widgets)
         self.setCentralWidget(central_widget)
-
-        self.controller = MainController(self, self.settings, main_widgets)
 
         self.theme_button.clicked.connect(self.controller.switch_theme)
         self.settings_button.clicked.connect(self.controller.open_settings)

@@ -4,15 +4,11 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 # Third-party imports
-from PyQt6.QtCore import Qt
-
 from PyQt6.QtWidgets import ( 
     QApplication,
     QMessageBox,
     QDialog,
     QLabel,
-    QWidget,
-    QVBoxLayout
 )
 
 # Local-library imports
@@ -123,7 +119,9 @@ class MainController:
             days[local_date]["temps"].append(item["main"]["temp"])
             days[local_date]["icons"].append((condition, is_day))
 
-        for column, date in enumerate(sorted(days)[:5]):
+        forecast_tiles = []
+
+        for date in sorted(days)[:5]:
             day = days[date]
             high = max(day["temps"])
             low = min(day["temps"])
@@ -132,11 +130,13 @@ class MainController:
             self.forecast_icon = load_icon(
                 weather_icon_filename(forecast_condition, forecast_is_day)
             )
-            self.forecast_icon.addPixmap(self.forecast_icon.pixmap(48, 48))
 
-            self.forecast_date = date.strftime("%a %d")
-            self.forecast_high = f"High {high:.1f} {unit}"
-            self.forecast_low = QLabel(f"Low {low:.1f} {unit}")
+            forecast_tiles.append({
+                "forecast_icon": self.forecast_icon,
+                "forecast_date": QLabel(date.strftime("%a %d")),
+                "forecast_high": QLabel(f"High {high:.1f} {unit}"),
+                "forecast_low": QLabel(f"Low {low:.1f} {unit}"),
+            })
 
     def show_error(self, message):
         self.city_title.setText("Could not load weather.")
