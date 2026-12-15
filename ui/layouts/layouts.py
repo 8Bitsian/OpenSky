@@ -5,7 +5,6 @@ from PyQt6.QtCore import Qt
 # Local library imports
 from ui.layouts.main_layout import (create_nav_bar_layout,
                                     create_forecast_layout,
-                                    create_fiveday_layout,
                                     create_fiveday_forecast)
 
 from ui.layouts.settings_layout import (create_navbar_layout,
@@ -45,9 +44,6 @@ def create_main_layout(parent, widgets):
 
     # Add the current forecast to the main layout manager
     main_layout.addLayout(create_forecast_layout(widgets))
-
-    # Add the next five-day forecast to the main layout manager
-    main_layout.addLayout(create_fiveday_layout(widgets))
 
     # Add the next five-day forecast grid to the main layout manager
     main_layout.addLayout(create_fiveday_forecast(widgets))

@@ -1,6 +1,6 @@
 # Third-party imports
 from PyQt6.QtCore import QSize, QSettings, QTimer
-from PyQt6.QtWidgets import QMainWindow, QWidget, QListWidget, QGridLayout
+from PyQt6.QtWidgets import QMainWindow, QWidget, QGridLayout
 
 # Local library imports
 from ui.controllers.main_controller import MainController
@@ -64,9 +64,6 @@ class MainWindow(QMainWindow):
         # Create the third row of objects (five-day forecast)
         # Put it in a horizontal box layout
 
-        self.forecast_list = QListWidget()
-        self.forecast_list.setIconSize(QSize(32, 32))
-
         self.forecast_container = QWidget()
         self.forecast_grid = QGridLayout(self.forecast_container)
         self.forecast_grid.setContentsMargins(0, 0, 0, 0)
@@ -82,7 +79,6 @@ class MainWindow(QMainWindow):
             "city_title": self.city_name_label,
             "main_temp": self.main_temp_label,
             "main_desc": self.main_desc_label,
-            "forecast_list": self.forecast_list,
             "forecast_container": self.forecast_container,
             "forecast_grid": self.forecast_grid
         }

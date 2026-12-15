@@ -8,7 +8,6 @@ from PyQt6.QtCore import Qt
 
 from PyQt6.QtWidgets import ( 
     QApplication,
-    QListWidgetItem,
     QMessageBox,
     QDialog,
     QLabel,
@@ -34,7 +33,7 @@ class MainController:
         self.main_temp = widgets["main_temp"]
         self.main_desc = widgets["main_desc"]
         self.current_image = widgets["current_image"]
-        self.forecast_list = widgets["forecast_list"]
+        # self.forecast_list = widgets["forecast_list"]
         self.forecast_grid = widgets["forecast_grid"]
 
         self.unit_mode = settings.value("unit", "metric")
@@ -66,7 +65,6 @@ class MainController:
             return
 
         self.city_title.setText("Loading weather...")
-        self.forecast_list.clear()
 
         self.worker = WeatherWorker(city_name, api_key, self.unit_mode)
         self.worker.succeeded.connect(self.show_weather)
@@ -123,33 +121,11 @@ class MainController:
             days[local_date]["icons"].append((condition, is_day))
 
         # Remove previous forecast list/tiles
-        self.forecast_list.clear()
         while self.forecast_grid.count():
             item = self.forecast_grid.takeAt(0)
             widget = item.widget()
             if widget is not None:
                 widget.deleteLater()
-
-        for date in sorted(days)[:5]:
-            day = days[date]
-            high = max(day["temps"])
-            low = min(day["temps"])
-
-            forecast_condition, forecast_is_day = Counter(
-                day["icons"]
-            ).most_common(1)[0][0]
-
-            display_condition = forecast_condition.capitalize()
-
-            filename = weather_icon_filename(forecast_condition, forecast_is_day)
-            icon = load_icon(filename)
-
-            row = (
-                f"{date.strftime('%a %b-%d')}   "
-                f"{high:>7.1f} {unit}   {low:>7.1f} {unit}   "
-                f"{display_condition}"
-            )
-            self.forecast_list.addItem(QListWidgetItem(icon, row))
 
         for column, date in enumerate(sorted(days)[:5]):
             day = days[date]
