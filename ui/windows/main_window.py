@@ -38,26 +38,17 @@ class MainWindow(QMainWindow):
         
         # Create a generic widget for the layout manager
         central_widget = QWidget(self)
-        
-        # Create the first row of objects (button row)
-        # Put it in a horizontal box layout
 
         # Create main window title label object
         self.main_title = create_app_title(central_widget)
-
         # Create theme button object
         self.theme_button = create_theme_button(central_widget)
-
         # Create settings button object
         self.settings_button = create_settings_button(central_widget)
-
-        # Create the second row of objects (current weather)
-        # Put it in a horizontal box layout
 
         # Create main weather-state svg object
         self.current_image = create_current_weather_image(central_widget, "drizzle.svg")
         self.current_image.setFixedSize(64, 64)
-
         # Create main city name label object
         self.city_name_label = create_city_name(central_widget)
         # Create main current temperature label object
@@ -65,19 +56,13 @@ class MainWindow(QMainWindow):
         # Create main weather description label object
         self.main_desc_label = create_description(central_widget)
 
-        # Create the third row of objects (five-day forecast)
-        # Put it in a horizontal box layout
-
-        self.forecast_container = QWidget()
-        self.forecast_grid = QGridLayout(self.forecast_container)
-        self.forecast_grid.setContentsMargins(0, 0, 0, 0)
-        self.forecast_grid.setHorizontalSpacing(12)
-        self.forecast_grid.setVerticalSpacing(0)
-
-        # Create five-day forecast date label object
+        # Create five-day weather icon svg object
         self.forecast_icon = create_forecast_icon(central_widget)
+        # Create five-day forecast date label object
         self.forecast_date = create_forecast_date(central_widget)
+        # Create five-day high temperature label object
         self.forecast_high = create_forecast_high(central_widget)
+        # Create five-day low temperature label object
         self.forecast_low = create_forecast_low(central_widget)
 
         # Create dictionary of main widgets
@@ -89,9 +74,7 @@ class MainWindow(QMainWindow):
             "city_title": self.city_name_label,
             "main_temp": self.main_temp_label,
             "main_desc": self.main_desc_label,
-            "forecast_container": self.forecast_container,
             "forecast_icon": self.forecast_icon,
-            "forecast_grid": self.forecast_grid,
             "forecast_date": self.forecast_date,
             "forecast_high": self.forecast_high,
             "forecast_low": self.forecast_low,
@@ -99,14 +82,12 @@ class MainWindow(QMainWindow):
 
         # Apply the main layout manager to main widget dictionary
         create_main_layout(central_widget, main_widgets)
-
         self.setCentralWidget(central_widget)
 
         self.controller = MainController(self, self.settings, main_widgets)
 
         self.theme_button.clicked.connect(self.controller.switch_theme)
         self.settings_button.clicked.connect(self.controller.open_settings)
-
         # Fetch automatically when saved API key and city are present
         if self.settings.value("api_key") and self.settings.value("city"):
             QTimer.singleShot(0, self.controller.fetch_weather)

@@ -34,7 +34,6 @@ class MainController:
         self.main_desc = widgets["main_desc"]
         self.current_image = widgets["current_image"]
 
-        self.forecast_grid = widgets["forecast_grid"]
         self.forecast_icon = widgets["forecast_icon"]
         self.forecast_date = widgets["forecast_date"]
         self.forecast_high = widgets["forecast_high"]
@@ -124,25 +123,11 @@ class MainController:
             days[local_date]["temps"].append(item["main"]["temp"])
             days[local_date]["icons"].append((condition, is_day))
 
-        # Remove previous forecast list/tiles
-        while self.forecast_grid.count():
-            item = self.forecast_grid.takeAt(0)
-            widget = item.widget()
-            if widget is not None:
-                widget.deleteLater()
-
         for column, date in enumerate(sorted(days)[:5]):
             day = days[date]
             high = max(day["temps"])
             low = min(day["temps"])
             forecast_condition, forecast_is_day = Counter(day["icons"]).most_common(1)[0][0]
-
-            tile = QWidget(self.window)
-            tile.setObjectName("forecast_tile")
-
-            tile_layout = QVBoxLayout(tile)
-            tile_layout.setContentsMargins(8, 8, 8, 8)
-            tile_layout.setSpacing(6)
 
             self.forecast_icon = load_icon(
                 weather_icon_filename(forecast_condition, forecast_is_day)
@@ -152,13 +137,6 @@ class MainController:
             self.forecast_date = date.strftime("%a %d")
             self.forecast_high = f"High {high:.1f} {unit}"
             self.forecast_low = QLabel(f"Low {low:.1f} {unit}")
-
-            # # tile_layout.addWidget(self.forecast_icon)
-            # tile_layout.addWidget(self.forecast_date)
-            # tile_layout.addWidget(self.forecast_high)
-            # tile_layout.addWidget(self.forecast_low)
-
-            self.forecast_grid.addWidget(tile, 0, column)
 
     def show_error(self, message):
         self.city_title.setText("Could not load weather.")

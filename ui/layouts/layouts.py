@@ -5,6 +5,7 @@ from PyQt6.QtCore import Qt
 # Local library imports
 from ui.layouts.main_layout import (create_nav_bar_layout,
                                     create_forecast_layout,
+                                    create_tile_layout,
                                     create_fiveday_layout)
 
 from ui.layouts.settings_layout import (create_navbar_layout,
@@ -29,10 +30,10 @@ def create_main_layout(parent, widgets):
         6 - main_desc label object
 
         Five-Day Forecast (will make 5 layouts side-by-side)
-        7 - forecast_month label object
-        8 - forecast_week label object
-        9 - forecast_image svg object
-        10 - forecast_temp label object
+        7 - forecast_icon svg object
+        8 - forecast_date label object
+        9 - forecast_high label object
+        10 - forecast_low label object
     """
 
     # Create a vertical layout manager for the main layout of the app
@@ -44,6 +45,9 @@ def create_main_layout(parent, widgets):
 
     # Add the current forecast to the main layout manager
     main_layout.addLayout(create_forecast_layout(widgets))
+
+    # Create the individual tiles and add them to the vertical layout manager
+    main_layout.addLayout(create_tile_layout(widgets))
 
     # Add the next five-day forecast grid to the main layout manager
     main_layout.addLayout(create_fiveday_layout(widgets))
