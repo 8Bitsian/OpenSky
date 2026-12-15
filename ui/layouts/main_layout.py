@@ -54,25 +54,25 @@ def create_forecast_layout(widgets):
     return current_forecast
 
 def create_tile_layout(widgets):
-    """Create a grid box layout manager for the tiles in the five-day forecast."""
-    tile_layout = QGridLayout()
-    tile_layout.setContentsMargins(0, 0, 0, 0)
-    tile_layout.setHorizontalSpacing(12)
-    tile_layout.setVerticalSpacing(0)
+    """Create a grid box layout manager for the forecast detail tiles."""
+    tile_layout = QGridLayout(widgets["container")
+    tile_layout.setContentsMargins(6, 8, 6, 8)
+    tile_layout.setSpacing(4)
 
-    tile_layout.addWidget(widgets["forecast_icon"], 0, 0)
-    tile_layout.addWidget(widgets["forecast_date"], 1, 0)
-    tile_layout.addWidget(widgets["forecast_high"], 0, 1)
-    tile_layout.addWidget(widgets["forecast_low"], 1, 1)
+    tile_layout.addWidget(widgets["forecast_date"], 0, 0, alignment=CENTER)
+    tile_layout.addWidget(widgets["forecast_icon"], 1, 0, alignment=CENTER)
+    tile_layout.addWidget(widgets["forecast_high"], 0, 1, alignment=CENTER)
+    tile_layout.addWidget(widgets["forecast_low"], 1, 1, alignment=CENTER)
 
-    return tile_layout
+    return widgets["container"]
 
 def create_fiveday_layout(widgets):
-    """Create a vertical layout manager for the grid five-day forecast."""
+    """Create a horizontal layout manager for the five-day forecast tiles."""
     forecast_layout = QHBoxLayout()
     forecast_layout.setContentsMargins(0, 0, 0, 0)
+    forecast_layout.setSpacing(8)
 
     for tile_widgets in widgets:
-        forecast_layout.addLayout(create_tile_layout(widgets))
+        forecast_layout.addLayout(create_tile_layout(tile_widgets), 1)
 
     return forecast_layout
