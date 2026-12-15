@@ -33,7 +33,7 @@ class MainController:
         self.forecast_high = widgets["forecast_high"]
         self.forecast_low = widgets["forecast_low"]
 
-        self.unit_mode = settings.value("unit", "metric")
+        self.unit_mode = settings.value("units", "metric")
         if self.unit_mode not in ("metric", "imperial", "standard"):
             self.unit_mode = "metric"
 
@@ -71,7 +71,7 @@ class MainController:
     def open_settings(self):
         dialog = SettingsWindow(self.settings, self.window)
         if dialog.exec() == QDialog.DialogCode.Accepted:
-            self.unit_mode = self.settings.value("unit", "metric")
+            self.unit_mode = self.settings.value("units", "metric")
             self.fetch_weather()
 
     def temperature_unit(self):
@@ -80,14 +80,6 @@ class MainController:
             "imperial": "°F",
             "standard": "°K"
         }.get(self.unit_mode, "°C")
-    
-    def display_temp(self, temp):
-        if self.unit_mode == "imperial":   # Fahrenheit
-            temp = temp * 9 / 5 + 32
-        elif self.unit_mode == "standard": # Kelvin
-            temp = temp + 273.15
-
-        return temp
 
     def show_weather(self, current, forecast):
         self.show_current_weather(current)
@@ -103,8 +95,8 @@ class MainController:
         self.current_image = load_icon(str(icon_path))
 
         unit = self.temperature_unit()    
-        temp = self.display_temp(current["main"]["temp"])
-        feels_like = self.display_temp(current["main"]["feels_like"])
+        temp = current["main"]["temp"]
+        feels_like = current["main"]["feels_like"]
         
         self.city_title.setText(current["name"])
         self.main_temp.setText(f"{temp:.1f} {unit}")
