@@ -46,6 +46,7 @@ def create_forecast_layout(widgets):
     add_widgets(current_forecast,
                 widgets,
                 "city_title",   # Create the city name title label object
+                "current_image", # Create the main current weather image object
                 "main_temp",    # Create the main currrent temperature label object
                 "main_desc",    # Create the current weather description label object
                 alignment=CENTER)
