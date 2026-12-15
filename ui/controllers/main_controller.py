@@ -4,11 +4,16 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 # Third-party imports
+from PyQt6.QtCore import Qt
+
 from PyQt6.QtWidgets import ( 
     QApplication,
     QListWidgetItem,
     QMessageBox,
-    QDialog
+    QDialog,
+    QLabel,
+    QWidget,
+    QVBoxLayout
 )
 
 # Local-library imports
@@ -30,6 +35,7 @@ class MainController:
         self.main_desc = widgets["main_desc"]
         self.current_image = widgets["current_image"]
         self.forecast_list = widgets["forecast_list"]
+        self.forecast_grid = widgets["forecast_grid"]
 
         self.unit_mode = settings.value("unit", "metric")
         if self.unit_mode not in ("metric", "imperial", "standard"):
@@ -70,7 +76,7 @@ class MainController:
     def open_settings(self):
         dialog = SettingsWindow(self.settings, self.window)
         if dialog.exec() == QDialog.DialogCode.Accepted:
-            self.unit_mode = self.settings.value("units", "metric")
+            self.unit_mode = self.settings.value("unit", "metric")
             self.fetch_weather()
 
     def temperature_unit(self):
@@ -116,7 +122,13 @@ class MainController:
             days[local_date]["temps"].append(item["main"]["temp"])
             days[local_date]["icons"].append((condition, is_day))
 
+        # Remove previous forecast list/tiles
         self.forecast_list.clear()
+        while self.forecast_grid.count():
+            item = self.forecast_grid.takeAt(0)
+            widget = item.widget()
+            if widget is not None:
+                widget.deleteLater()
 
         for date in sorted(days)[:5]:
             day = days[date]
@@ -138,6 +150,47 @@ class MainController:
                 f"{display_condition}"
             )
             self.forecast_list.addItem(QListWidgetItem(icon, row))
+
+        for column, date in enumerate(sorted(days)[:5]):
+            day = days[date]
+            high = max(day["temps"])
+            low = min(day["temps"])
+            forecast_condition, forecast_is_day = Counter(day["icons"]).most_common(1)[0][0]
+
+            tile = QWidget(self.window)
+            tile.setObjectName("forecast_tile")
+
+            tile_layout = QVBoxLayout(tile)
+            tile_layout.setContentsMargins(8, 8, 8, 8)
+            tile_layout.setSpacing(6)
+
+            icon_label = QLabel()
+            icon_label.setObjectName("forecast_icon")
+            icon_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+
+            icon = load_icon(
+                weather_icon_filename(forecast_condition, forecast_is_day)
+            )
+            icon_label.setPixmap(icon.pixmap(48, 48))
+
+            date_label = QLabel(date.strftime("%a %d"))
+            date_label.setObjectName("forecast_date")
+            date_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+
+            high_label = QLabel(f"High {high:.1f} {unit}")
+            high_label.setObjectName("forecast_high")
+            high_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+
+            low_label = QLabel(f"Low {low:.1f} {unit}")
+            low_label.setObjectName("forecast_low")
+            low_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+
+            tile_layout.addWidget(icon_label)
+            tile_layout.addWidget(date_label)
+            tile_layout.addWidget(high_label)
+            tile_layout.addWidget(low_label)
+
+            self.forecast_grid.addWidget(tile, 0, column)
 
     def show_error(self, message):
         self.city_title.setText("Could not load weather.")

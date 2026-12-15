@@ -59,6 +59,12 @@ def create_fiveday_layout(widgets):
     forecast_layout.addWidget(widgets["forecast_list"])
     return forecast_layout
 
+def create_fiveday_forecast(widgets):
+    """Create a vertical layout manager for the grid five-day forecast."""
+    forecast_layout = QVBoxLayout()
+    forecast_layout.addWidget(widgets["forecast_container"])
+    return forecast_layout
+
     # """Create a horizontal layout manager for the next five-day forecast."""
     # # Create a horizontal layout manager for the row of all 5 daily forecast tiles
     # forecast_row = QHBoxLayout()
