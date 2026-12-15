@@ -14,7 +14,11 @@ from ui.widgets.buttons import (create_theme_button,
 from ui.widgets.labels import (create_app_title,
                                create_city_name,
                                create_main_temp,
-                               create_description)
+                               create_description,
+                               create_forecast_icon,
+                               create_forecast_date,
+                               create_forecast_high,
+                               create_forecast_low)
 
 from ui.layouts.layouts import create_main_layout
 
@@ -70,6 +74,12 @@ class MainWindow(QMainWindow):
         self.forecast_grid.setHorizontalSpacing(12)
         self.forecast_grid.setVerticalSpacing(0)
 
+        # Create five-day forecast date label object
+        self.forecast_icon = create_forecast_icon(central_widget)
+        self.forecast_date = create_forecast_date(central_widget)
+        self.forecast_high = create_forecast_high(central_widget)
+        self.forecast_low = create_forecast_low(central_widget)
+
         # Create dictionary of main widgets
         main_widgets = {
             "main_title": self.main_title,
@@ -80,7 +90,11 @@ class MainWindow(QMainWindow):
             "main_temp": self.main_temp_label,
             "main_desc": self.main_desc_label,
             "forecast_container": self.forecast_container,
-            "forecast_grid": self.forecast_grid
+            "forecast_icon": self.forecast_icon,
+            "forecast_grid": self.forecast_grid,
+            "forecast_date": self.forecast_date,
+            "forecast_high": self.forecast_high,
+            "forecast_low": self.forecast_low,
         }
 
         # Apply the main layout manager to main widget dictionary

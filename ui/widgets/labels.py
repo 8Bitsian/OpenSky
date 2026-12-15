@@ -30,14 +30,18 @@ def create_description(parent):
     """Create the description label for the current state of weather."""
     return create_label(parent, "desc_label", "No data found.")
 
-def create_forecast_temp(parent):
-    """Create the high temperature label for current day."""
-    return create_label(parent, "forecast_label", "--")
+def create_forecast_icon(parent):
+    """Create the icon label for the five-day forecast."""
+    return create_label(parent, "forecast_icon_label", "---")
 
-def create_forecast_day(parent):
-    """Create a day of the day (1-31) label for the forecast."""
-    return create_label(parent, "day_label", "--")
+def create_forecast_date(parent):
+    """Create the date label for the five-day forecast day of week."""
+    return create_label(parent, "forecast_date", "---")
 
-def create_forecast_week(parent):
-    """Create a day of the week (mon-sun) label for the forecast."""
-    return create_label(parent, "week_label", "---")
+def create_forecast_high(parent):
+    """Create the high temperature label for five-day forecast."""
+    return create_label(parent, "forecast_high", "--")
+
+def create_forecast_low(parent):
+    """Create the low temperature label for five-day forecast."""
+    return create_label(parent, "forecast_low", "--")

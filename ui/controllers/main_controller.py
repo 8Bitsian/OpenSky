@@ -33,8 +33,12 @@ class MainController:
         self.main_temp = widgets["main_temp"]
         self.main_desc = widgets["main_desc"]
         self.current_image = widgets["current_image"]
-        # self.forecast_list = widgets["forecast_list"]
+
         self.forecast_grid = widgets["forecast_grid"]
+        self.forecast_icon = widgets["forecast_icon"]
+        self.forecast_date = widgets["forecast_date"]
+        self.forecast_high = widgets["forecast_high"]
+        self.forecast_low = widgets["forecast_low"]
 
         self.unit_mode = settings.value("unit", "metric")
         if self.unit_mode not in ("metric", "imperial", "standard"):
@@ -140,31 +144,19 @@ class MainController:
             tile_layout.setContentsMargins(8, 8, 8, 8)
             tile_layout.setSpacing(6)
 
-            icon_label = QLabel()
-            icon_label.setObjectName("forecast_icon")
-            icon_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-
-            icon = load_icon(
+            self.forecast_icon = load_icon(
                 weather_icon_filename(forecast_condition, forecast_is_day)
             )
-            icon_label.setPixmap(icon.pixmap(48, 48))
+            self.forecast_icon.addPixmap(self.forecast_icon.pixmap(48, 48))
 
-            date_label = QLabel(date.strftime("%a %d"))
-            date_label.setObjectName("forecast_date")
-            date_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+            self.forecast_date = date.strftime("%a %d")
+            self.forecast_high = f"High {high:.1f} {unit}"
+            self.forecast_low = QLabel(f"Low {low:.1f} {unit}")
 
-            high_label = QLabel(f"High {high:.1f} {unit}")
-            high_label.setObjectName("forecast_high")
-            high_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-
-            low_label = QLabel(f"Low {low:.1f} {unit}")
-            low_label.setObjectName("forecast_low")
-            low_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-
-            tile_layout.addWidget(icon_label)
-            tile_layout.addWidget(date_label)
-            tile_layout.addWidget(high_label)
-            tile_layout.addWidget(low_label)
+            # # tile_layout.addWidget(self.forecast_icon)
+            # tile_layout.addWidget(self.forecast_date)
+            # tile_layout.addWidget(self.forecast_high)
+            # tile_layout.addWidget(self.forecast_low)
 
             self.forecast_grid.addWidget(tile, 0, column)
 
