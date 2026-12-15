@@ -7,8 +7,7 @@ from pathlib import Path
 from PyQt6.QtWidgets import ( 
     QApplication,
     QMessageBox,
-    QDialog,
-    QLabel,
+    QDialog
 )
 
 # Local-library imports
@@ -16,7 +15,6 @@ from services.weather_worker import WeatherWorker
 from ui.dialogs.settings_window import SettingsWindow
 from ui.widgets.images import (
     get_icon_path,
-    load_icon,
     weather_icon_filename
 )
 
@@ -90,8 +88,12 @@ class MainController:
             temp = temp + 273.15
 
         return temp
-    
+
     def show_weather(self, current, forecast):
+        self.show_current_weather(current)
+        self.show_five_day_forcast(forecast)
+    
+    def show_current_weather(self, current):
         condition = current["weather"][0]["description"]
         now = datetime.now(timezone.utc).timestamp()
         is_day = current["sys"]["sunrise"] <= now < current["sys"]["sunset"]
@@ -108,6 +110,9 @@ class MainController:
         self.main_temp.setText(f"{temp:.1f} {unit}")
         self.main_desc.setText( f"{condition.capitalize()}\n Feels like {feels_like:.1f} {unit}")
 
+    def show_five_day_forecast(self, forecast):
+        unit = self.temperature_unit()
+        
         # Forecast timestamps are UTC - shift to city's local time zone prior to grouping by date
         city_offset = timedelta(seconds=forecast["city"]["timezone"])
         days = defaultdict(lambda: {"temps": [], "icons": []})
@@ -124,24 +129,28 @@ class MainController:
             days[local_date]["temps"].append(item["main"]["temp"])
             days[local_date]["icons"].append((condition, is_day))
 
-        forecast_tiles = []
-
-        for date in sorted(days)[:5]:
-            day = days[date]
+        forecast_days = sorted(days.items())[:5]
+        for index in range(5):
+            tile = self.forecat_tiles[index]
+            if index >= len(forecast_days):
+                tile["container"].setVisible(False)
+                tile["forecast_icon"].clear()
+                tile["forecast_date"].clear()
+                tile["forecast_high"].clear()
+                tile["forecast_low"].clear()
+                continue
+                
+            date, day = forecast_days[index]
             high = max(day["temps"])
             low = min(day["temps"])
             forecast_condition, forecast_is_day = Counter(day["icons"]).most_common(1)[0][0]
 
-            self.forecast_icon = load_icon(
-                weather_icon_filename(forecast_condition, forecast_is_day)
-            )
-
-            forecast_tiles.append({
-                "forecast_icon": self.forecast_icon,
-                "forecast_date": QLabel(date.strftime("%a %d")),
-                "forecast_high": QLabel(f"High {high:.1f} {unit}"),
-                "forecast_low": QLabel(f"Low {low:.1f} {unit}"),
-            })
+            filename = weather_icon_filename(forecast_condition, forecast_is_day)
+            tile["foecast_icon"].load(str(get_icon_path(filename)))
+            tile["forecast_date"].setText(date.strftime("%a %d"))
+            tile["forecast_high"].setText(f"High {high:.1f} {unit}")
+            tile["forecast_low"].setText(f"Low {low:.1f} {unit}")
+            tile["container"].setVisible(True)
 
     def show_error(self, message):
         self.city_title.setText("Could not load weather.")
