@@ -53,7 +53,7 @@ def create_forecast_layout(widgets):
 
     return current_forecast
 
-def create_fiveday_forecast(widgets):
+def create_fiveday_layout(widgets):
     """Create a vertical layout manager for the grid five-day forecast."""
     forecast_layout = QVBoxLayout()
     forecast_layout.addWidget(widgets["forecast_container"])
