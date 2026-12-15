@@ -9,8 +9,7 @@ from ui.widgets.images import (load_icon,
                                create_current_weather_image)
 
 from ui.widgets.buttons import (create_theme_button,
-                                create_settings_button,
-                                create_fetch_button)
+                                create_settings_button)
 
 from ui.widgets.labels import (create_app_title,
                                create_city_name,
@@ -48,9 +47,6 @@ class MainWindow(QMainWindow):
         # Create settings button object
         self.settings_button = create_settings_button(central_widget)
 
-        # Create fetch button object
-        self.fetch_button = create_fetch_button(central_widget)
-
         # Create the second row of objects (current weather)
         # Put it in a horizontal box layout
 
@@ -76,7 +72,6 @@ class MainWindow(QMainWindow):
             "main_title": self.main_title,
             "theme_button": self.theme_button,
             "settings_button": self.settings_button,
-            "fetch_button": self.fetch_button,
             "current_image": self.current_image,
             "city_title": self.city_name_label,
             "main_temp": self.main_temp_label,
@@ -91,7 +86,6 @@ class MainWindow(QMainWindow):
 
         self.controller = MainController(self, self.settings, main_widgets)
 
-        self.fetch_button.clicked.connect(self.controller.fetch_weather)
         self.theme_button.clicked.connect(self.controller.switch_theme)
         self.settings_button.clicked.connect(self.controller.open_settings)
 

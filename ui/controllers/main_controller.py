@@ -30,7 +30,6 @@ class MainController:
         self.main_desc = widgets["main_desc"]
         self.current_image = widgets["current_image"]
         self.forecast_list = widgets["forecast_list"]
-        self.fetch_button = widgets["fetch_button"]
 
         self.unit_mode = settings.value("unit", "metric")
         if self.unit_mode not in ("metric", "imperial", "standard"):
@@ -60,16 +59,12 @@ class MainController:
             )
             return
 
-        self.fetch_button.setEnabled(False)
         self.city_title.setText("Loading weather...")
         self.forecast_list.clear()
 
         self.worker = WeatherWorker(city_name, api_key, self.unit_mode)
         self.worker.succeeded.connect(self.show_weather)
         self.worker.failed.connect(self.show_error)
-        self.worker.finished.connect(
-            lambda: self.fetch_button.setEnabled(True)
-        )
         self.worker.start()
 
     def open_settings(self):
