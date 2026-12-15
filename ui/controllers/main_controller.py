@@ -84,6 +84,11 @@ class MainController:
         }.get(self.unit_mode, "°C")
     
     def display_temp(self, temp):
+        if self.unit_mode == "imperial":   # Fahrenheit
+            temp = temp * 9 / 5 + 32
+        elif self.unit_mode == "standard": # Kelvin
+            temp = temp + 273.15
+
         return temp
     
     def show_weather(self, current, forecast):
