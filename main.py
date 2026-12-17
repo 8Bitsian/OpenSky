@@ -12,7 +12,7 @@ def main():
     """Starting function for every program."""
     app = QApplication(sys.argv)
 
-    ThemeManager.theme_manager(app, "dark")
+    ThemeManager.theme_manager(app, "light")
 
     window = MainWindow()
     window.show()
