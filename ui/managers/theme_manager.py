@@ -3,7 +3,7 @@ from pathlib import Path
 
 # Third-party imports
 from PyQt6.QtGui import QFontDatabase
-from PyQt6.QtWidgets import QApplication, QMessageBox
+from PyQt6.QtWidgets import QMessageBox
 
 # Global constants
 THEME_PATH = Path(__file__).resolve().parents[2] / "resources"

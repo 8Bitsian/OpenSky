@@ -1,12 +1,7 @@
 # Third-party imports
-from PyQt6.QtCore import QSettings
-
 from PyQt6.QtWidgets import ( 
     QWidget,
     QDialog,
-    QLabel,
-    QButtonGroup,
-    QDialogButtonBox
 )
 
 # Local library imports
@@ -14,8 +9,7 @@ from ui.widgets.images import load_icon
 
 from ui.controllers.settings_controller import SettingsController
 
-from ui.widgets.images import (load_icon,
-                               create_current_weather_image)
+from ui.widgets.images import load_icon
 
 from ui.widgets.labels import create_dialog_title
 

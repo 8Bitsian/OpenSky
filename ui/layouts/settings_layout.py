@@ -1,6 +1,6 @@
 # Third party imports
 from PyQt6.QtCore import Qt
-from PyQt6.QtWidgets import QFormLayout, QHBoxLayout, QVBoxLayout
+from PyQt6.QtWidgets import QFormLayout, QHBoxLayout
 
 # Global variables
 CENTER = Qt.AlignmentFlag.AlignCenter

@@ -1,7 +1,6 @@
 # Standard library imports
 from collections import Counter, defaultdict
 from datetime import datetime, timedelta, timezone
-from pathlib import Path
 
 # Third-party imports
 from PyQt6.QtWidgets import ( 
