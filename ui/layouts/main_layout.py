@@ -55,7 +55,7 @@ def create_forecast_layout(widgets):
 
 def create_tile_layout(widgets):
     """Create a grid box layout manager for the forecast detail tiles."""
-    tile_layout = QGridLayout(widgets["container")
+    tile_layout = QGridLayout(widgets["container"])
     tile_layout.setContentsMargins(6, 8, 6, 8)
     tile_layout.setSpacing(4)
 
