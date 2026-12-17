@@ -6,10 +6,13 @@ from PyQt6.QtWidgets import QApplication
 
 # Local library imports
 from ui.windows.main_window import MainWindow
+from ui.managers.theme_manager import ThemeManager
 
 def main():
     """Starting function for every program."""
     app = QApplication(sys.argv)
+
+    ThemeManager.theme_manager(app, "dark")
 
     window = MainWindow()
     window.show()

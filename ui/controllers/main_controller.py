@@ -11,6 +11,7 @@ from PyQt6.QtWidgets import (
 )
 
 # Local-library imports
+from ui.managers.theme_manager import ThemeManager
 from services.weather_worker import WeatherWorker
 from ui.dialogs.settings_window import SettingsWindow
 from ui.widgets.images import (
@@ -146,25 +147,9 @@ class MainController:
         self.city_title.setText("Could not load weather.")
         QMessageBox.critical(self.window, "Weather Request Failed", message)
 
-    def apply_theme(self, theme_name):
-        project_root = Path(__file__).resolve().parents[2]
-        theme_path = project_root / "resources" / "qss" / f"{theme_name}.qss"
-
-        try:
-            stylesheet = theme_path.read_text(encoding="utf-8")
-        except OSError as error:
-            QMessageBox.warning(
-                self, "Theme Error", f"Could not load theme:\n{error}"
-            )
-            return
-
-        app = QApplication.instance()
-        if app is not None:
-            app.setStyleSheet(stylesheet)
-        
-        self.theme_mode = theme_name
-        self.settings.setValue("theme", theme_name)
-
     def switch_theme(self):
         next_theme = "dark" if self.theme_mode == "light" else "light"
-        self.apply_theme(next_theme)
+
+        if ThemeManager.theme_manager(QApplication.instance(), next_theme, self.window):
+            self.theme_mode = next_theme
+            self.settings.setValue("theme", next_theme)
