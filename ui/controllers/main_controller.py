@@ -17,6 +17,7 @@ from ui.widgets.images import (
     load_icon,
     weather_icon_filename,
     get_icon_path,
+    reload_svg_widgets
 )
 
 class MainController:
@@ -150,5 +151,6 @@ class MainController:
         next_theme = "dark" if self.theme_mode == "light" else "light"
 
         if ThemeManager.theme_manager(QApplication.instance(), next_theme, self.window):
+            reload_svg_widgets(self.window, next_theme)
             self.theme_mode = next_theme
             self.settings.setValue("theme", next_theme)
