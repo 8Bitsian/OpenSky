@@ -1,17 +1,26 @@
 QWidget {
-    background-color: #242424;
-    color: #eeeeee;
+    background-color: #0D1321;
+    color: #CCE6F4;
 }
 
 QPushButton {
-    background-color: #383838;
-    color: #eeeeee;
-    border: 1px solid #555555;
+    background-color: #FFF07C;
+    color: #252E3C;
+    border: 3px solid #252E3C;
+    padding: 6px;
+}
+
+QRadioButton {
+    padding: 6px;
+}
+
+QDialogButtonBox {
+    color: #252E3C;
     padding: 6px;
 }
 
 QLineEdit, QListWidget {
-    background-color: #303030;
-    color: #eeeeee;
-    border: 1px solid #555555;
+    background-color: #FFF07C;
+    color: #252E3C;
+    border: 3px solid #252E3C;
 }
