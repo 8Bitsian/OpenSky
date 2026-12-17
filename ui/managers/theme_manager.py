@@ -9,7 +9,7 @@ from PyQt6.QtWidgets import QMessageBox
 THEME_ROOT = Path(__file__).resolve().parents[2] / "resources"
 
 class ThemeManager:
-    def theme_manager(app, theme_name="dark", parent=None):
+    def theme_manager(app, theme_name="light", parent=None):
         font_names = (
             "Bungee-Regular.ttf",
             "ClimateCrisis-Regular.ttf",

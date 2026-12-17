@@ -1,5 +1,4 @@
 # Standard library imports
-from ui.managers.theme_manager import THEME_ROOT
 from pathlib import Path
 
 # Third party imports
@@ -11,15 +10,14 @@ from PyQt6.QtSvgWidgets import QSvgWidget
 # Global variables
 THEME_ROOT = Path(__file__).resolve().parents[2] / "resources" / "icons"
 
-# Add switch in icon directory pathway if theme is light or dark
-
-def get_icon_path(filename, theme="dark"):
+def get_icon_path(filename, ui_theme="light"):
     """Return the path to an icon."""
-    return THEME_ROOT / theme / filename
+    icon_theme = "dark" if ui_theme == "light" else "light"
+    return THEME_ROOT / icon_theme / filename
 
-def load_icon(filename):
+def load_icon(filename, ui_theme="light"):
     """Load an SVG file into as a QIcon."""
-    icon_path = get_icon_path(filename)
+    icon_path = get_icon_path(filename, ui_theme)
     icon = QIcon(str(icon_path))
 
     if icon.isNull():
@@ -27,9 +25,9 @@ def load_icon(filename):
 
     return icon
 
-def create_svg_widget(parent, filename, object_name, width, height, theme="dark"):
+def create_svg_widget(parent, filename, object_name, width, height, ui_theme="light"):
     """Create an SVG Widget w/specified parameters."""
-    svg_path = get_icon_path(filename, theme)
+    svg_path = get_icon_path(filename, ui_theme)
     
     if not svg_path.is_file():
         raise FileNotFoundError(f"SVG not found at: {svg_path}")
@@ -44,26 +42,21 @@ def create_svg_widget(parent, filename, object_name, width, height, theme="dark"
         QSizePolicy.Policy.Fixed
     )
 
-    # if not svg.renderer().isValid():
-    #     print(f"Could not load SVG: {svg_path}")
-    # else:
-    #     print("SVG path:", svg_path)
-
     return svg
 
-def reload_svg_widgets(root_widget, theme):
+def reload_svg_widgets(root_widget, ui_theme):
     for svg in root_widget.findChildren(QSvgWidget):
-        filename = svg.property("iconFilename")
+        filename = svg.property("iconFileName")
         if filename:
-            svg.load(str(get_icon_path(filename, theme)))
+            svg.load(str(get_icon_path(filename, ui_theme)))
 
-def create_current_weather_image(parent, filename):
+def create_current_weather_image(parent, filename, ui_theme="light"):
     """Create a large image for current weather conditions."""
-    return create_svg_widget(parent, filename, "current_weather_image", 180, 180)
+    return create_svg_widget(parent, filename, "current_weather_image", 180, 180, ui_theme)
 
-def create_forecast_weather_image(parent, filename, day_index):
+def create_forecast_weather_image(parent, filename, day_index, ui_theme="light"):
     """Create a small image for forecast day conditions"""
-    return create_svg_widget(parent, filename, "forecast_weather_image", 32, 32)
+    return create_svg_widget(parent, filename, "forecast_weather_image", 32, 32, ui_theme)
 
 def weather_icon_filename(condition, is_day=True):
     """Determine which svg image to load depending on the weather condition."""
