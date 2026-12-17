@@ -14,9 +14,9 @@ from PyQt6.QtWidgets import (
 from services.weather_worker import WeatherWorker
 from ui.dialogs.settings_window import SettingsWindow
 from ui.widgets.images import (
-    get_icon_path,
     load_icon,
-    weather_icon_filename
+    weather_icon_filename,
+    get_icon_path,
 )
 
 class MainController:
@@ -28,11 +28,7 @@ class MainController:
         self.main_temp = widgets["main_temp"]
         self.main_desc = widgets["main_desc"]
         self.current_image = widgets["current_image"]
-
-        self.forecast_icon = widgets["forecast_icon"]
-        self.forecast_date = widgets["forecast_date"]
-        self.forecast_high = widgets["forecast_high"]
-        self.forecast_low = widgets["forecast_low"]
+        self.forecast_tiles = widgets["forecast_tiles"]
 
         self.unit_mode = settings.value("units", "metric")
         if self.unit_mode not in ("metric", "imperial", "standard"):
@@ -84,7 +80,7 @@ class MainController:
 
     def show_weather(self, current, forecast):
         self.show_current_weather(current)
-        self.show_five_day_forcast(forecast)
+        self.show_five_day_forecast(forecast)
     
     def show_current_weather(self, current):
         condition = current["weather"][0]["description"]
@@ -124,10 +120,9 @@ class MainController:
 
         forecast_days = sorted(days.items())[:5]
         for index in range(5):
-            tile = self.forecat_tiles[index]
+            tile = self.forecast_tiles[index]
             if index >= len(forecast_days):
                 tile["container"].setVisible(False)
-                tile["forecast_icon"].clear()
                 tile["forecast_date"].clear()
                 tile["forecast_high"].clear()
                 tile["forecast_low"].clear()
@@ -139,7 +134,9 @@ class MainController:
             forecast_condition, forecast_is_day = Counter(day["icons"]).most_common(1)[0][0]
 
             filename = weather_icon_filename(forecast_condition, forecast_is_day)
-            tile["foecast_icon"].load(str(get_icon_path(filename)))
+            icon_path = get_icon_path(filename)
+            tile["forecast_icon"].load(str(icon_path))
+            
             tile["forecast_date"].setText(date.strftime("%a %d"))
             tile["forecast_high"].setText(f"High {high:.1f} {unit}")
             tile["forecast_low"].setText(f"Low {low:.1f} {unit}")

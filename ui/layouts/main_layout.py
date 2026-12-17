@@ -72,7 +72,7 @@ def create_fiveday_layout(widgets):
     forecast_layout.setContentsMargins(0, 0, 0, 0)
     forecast_layout.setSpacing(8)
 
-    for tile_widgets in widgets:
-        forecast_layout.addLayout(create_tile_layout(tile_widgets), 1)
+    for tile_widgets in widgets["forecast_tiles"]:
+        forecast_layout.addWidget(create_tile_layout(tile_widgets), 1)
 
     return forecast_layout

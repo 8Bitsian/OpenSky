@@ -6,7 +6,8 @@ from PyQt6.QtWidgets import QMainWindow, QWidget
 from ui.controllers.main_controller import MainController
 
 from ui.widgets.images import (load_icon,
-                               create_current_weather_image)
+                               create_current_weather_image,
+                               create_forecast_weather_image)
 
 from ui.widgets.buttons import (create_theme_button,
                                 create_settings_button)
@@ -15,7 +16,6 @@ from ui.widgets.labels import (create_app_title,
                                create_city_name,
                                create_main_temp,
                                create_description,
-                               create_forecast_icon,
                                create_forecast_date,
                                create_forecast_high,
                                create_forecast_low)
@@ -56,14 +56,22 @@ class MainWindow(QMainWindow):
         # Create main weather description label object
         self.main_desc_label = create_description(central_widget)
 
-        # Create five-day weather icon svg object
-        self.forecast_icon = create_forecast_icon(central_widget)
-        # Create five-day forecast date label object
-        self.forecast_date = create_forecast_date(central_widget)
-        # Create five-day high temperature label object
-        self.forecast_high = create_forecast_high(central_widget)
-        # Create five-day low temperature label object
-        self.forecast_low = create_forecast_low(central_widget)
+        self.forecast_tiles = []
+        for tile in range(5):
+            tile_container = QWidget(central_widget)
+
+            self.forecast_tiles.append({
+                "container": tile_container,
+                # Create five-day weather icon svg object
+                "forecast_icon": create_forecast_weather_image(tile_container, "drizzle.svg", tile),
+                # Create five-day forecast date label object
+                "forecast_date": create_forecast_date(tile_container),
+                # Create five-day high temperature label object
+                "forecast_high": create_forecast_high(tile_container),
+                # Create five-day low temperature label object
+                "forecast_low": create_forecast_low(tile_container),
+
+            })
 
         # Create dictionary of main widgets
         main_widgets = {
@@ -74,10 +82,7 @@ class MainWindow(QMainWindow):
             "city_title": self.city_name_label,
             "main_temp": self.main_temp_label,
             "main_desc": self.main_desc_label,
-            "forecast_icon": self.forecast_icon,
-            "forecast_date": self.forecast_date,
-            "forecast_high": self.forecast_high,
-            "forecast_low": self.forecast_low,
+            "forecast_tiles": self.forecast_tiles,
         }
 
         self.controller = MainController(self, self.settings, main_widgets)
@@ -88,6 +93,7 @@ class MainWindow(QMainWindow):
 
         self.theme_button.clicked.connect(self.controller.switch_theme)
         self.settings_button.clicked.connect(self.controller.open_settings)
+        
         # Fetch automatically when saved API key and city are present
         if self.settings.value("api_key") and self.settings.value("city"):
             QTimer.singleShot(0, self.controller.fetch_weather)
