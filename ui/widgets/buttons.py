@@ -29,20 +29,12 @@ def create_radio_button(parent, object_name, text=""):
     return radio
 
 def create_theme_button(parent, switch_theme=None):
-    """Create the city input submit button to enter the city name."""
+    """Create the theme button to enter the city name."""
     return create_button(parent, "theme_button", switch_theme)
 
 def create_settings_button(parent, open_settings=None):
-    """Create the city input submit button to enter the city name."""
+    """Create the settings button to enter the city name."""
     return create_button(parent, "settings_button", open_settings)
-
-def create_api_submit(parent, on_submit_click=None):
-    """Create the city input submit button to enter the city name."""
-    return create_button(parent, "api_submit_button", on_submit_click, "Submit")
-
-def create_city_submit(parent, on_submit_click=None):
-    """Create the city input submit button to enter the city name."""
-    return create_button(parent, "city_submit_button", on_submit_click, "Submit")
 
 def create_celsius_button(parent):
     """ Create the celsius unit radio button."""
