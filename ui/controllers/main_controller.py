@@ -15,6 +15,7 @@ from services.weather_worker import WeatherWorker
 from ui.dialogs.settings_window import SettingsWindow
 from ui.widgets.images import (
     get_icon_path,
+    load_icon,
     weather_icon_filename
 )
 
