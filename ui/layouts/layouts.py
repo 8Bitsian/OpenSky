@@ -41,9 +41,11 @@ def create_main_layout(parent, widgets):
 
     # Add the navigation bar to the main layout manager
     main_layout.addLayout(create_nav_bar_layout(widgets))
+    main_layout.addStretch()
 
     # Add the current forecast to the main layout manager
     main_layout.addLayout(create_forecast_layout(widgets))
+    main_layout.addStretch()
 
     # Add the next five-day forecast to the main layout manager
     main_layout.addLayout(create_fiveday_layout(widgets))
@@ -76,15 +78,19 @@ def create_settings_layout(parent, widgets):
 
     # Add the settings title to the settings layout manager
     setting_layout.addLayout(create_navbar_layout(widgets))
+    setting_layout.addStretch()
 
     # Add the current forecast to the settings layout manager
     setting_layout.addLayout(create_input_form_layout(widgets))
+    setting_layout.addStretch()
 
     # Add the next five-day forecast to the settings layout manager
     setting_layout.addLayout(create_unit_button_layout(widgets))
+    setting_layout.addStretch()
 
     # Add the current detailed forecast to the settings layout manager
     setting_layout.addLayout(create_settings_button_layout(widgets))
+    setting_layout.addStretch()
 
     # Set the layout manager to organize widgets
     parent.setLayout(setting_layout)

@@ -19,19 +19,12 @@ def create_nav_bar_layout(widgets):
     # Create a horizontal layout manager for the navigation bar
     nav_bar = QHBoxLayout()
 
-    # Create light/dark mode button object
     nav_bar.addWidget(widgets["theme_button"])
     nav_bar.addStretch()
-    
-    # Create app title label object
     nav_bar.addWidget(widgets["main_title"], alignment=CENTER)
     nav_bar.addStretch()
+    nav_bar.addWidget(widgets["settings_button"])
 
-    # Create settings button object
-    set_button = widgets["settings_button"]
-    nav_bar.addWidget(set_button)
-
-    # Add the navigation bar to the main layout manager
     return nav_bar
 
 def create_forecast_layout(widgets):
