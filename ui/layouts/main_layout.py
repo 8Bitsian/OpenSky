@@ -15,7 +15,7 @@ def add_widgets(layout, widgets, *names, alignment=None):
             layout.addWidget(widget, alignment)
 
 def create_nav_bar_layout(widgets):
-    """Create a horizontal layout manager for a navigation bar."""
+    """Create a horizontal box layout manager for a navigation bar."""
     # Create a horizontal layout manager for the navigation bar
     nav_bar = QHBoxLayout()
 
@@ -30,27 +30,21 @@ def create_nav_bar_layout(widgets):
     # Create settings button object
     set_button = widgets["settings_button"]
     nav_bar.addWidget(set_button)
-    
-    # Create the background image object
 
     # Add the navigation bar to the main layout manager
     return nav_bar
 
 def create_forecast_layout(widgets):
-    """Call the add_widgets function to create a vertical layout manager for the current weather forecast."""
-    # Create a vertical layout manager for the current forecast information
+    """Create a vertical box layout manager for the current weather forecast."""
     current_forecast = QVBoxLayout()
     current_forecast.setAlignment(CENTER)
 
-    # Call the add_widgets function to create the label objects
-    add_widgets(current_forecast,
-                widgets,
-                "city_title",   # Create the city name title label object
-                "current_image", # Create the main current weather image object
-                "main_temp",    # Create the main currrent temperature label object
-                "main_desc",    # Create the current weather description label object
-                alignment=CENTER)
+    current_forecast.addWidget(widgets["city_title"], alignment=CENTER)
+    current_forecast.addWidget(widgets["current_image"], alignment=CENTER)
+    current_forecast.addWidget(widgets["main_temp"], alignment=CENTER)
+    current_forecast.addWidget(widgets["main_desc"], alignment=CENTER)
 
+    # Add the current forecast to the main layout manager
     return current_forecast
 
 def create_tile_layout(widgets):
