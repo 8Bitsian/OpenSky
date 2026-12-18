@@ -28,24 +28,6 @@ def load_icon(filename, ui_theme="light"):
 
     return icon
 
-def load_radio_icon(ui_theme="light"):
-    """Load unchecked and checked SVGs as the radio button's on/off states."""
-    icon = QIcon()
-
-    icon.addFile(
-        str(get_icon_path("radio-unchecked.svg", ui_theme)),
-        mode=QIcon.Mode.Normal,
-        state=QIcon.State.Off
-    )
-
-    icon.addFile(
-        str(get_icon_path("radio-checked.svg", ui_theme)),
-        mode=QIcon.Mode.Normal,
-        state=QIcon.State.On
-    )
-
-    return icon
-
 def create_svg_widget(parent, filename, object_name, width, height, ui_theme="light"):
     """Create an SVG Widget w/specified parameters."""
     svg_path = get_icon_path(filename, ui_theme)
@@ -78,12 +60,6 @@ def reload_button_icons(root_widget, ui_theme):
         filename = button.property("iconFileName")
         if filename:
             button.setIcon(load_icon(filename, ui_theme))
-
-def reload_radio_icons(root_widget, ui_theme):
-    """Relaod SVG icons on radio buttons."""
-    for button in root_widget.findChildren(QAbstractButton):
-        if button.property("isRadioIcon"):
-            button.setIcon(load_radio_icon(ui_theme))
 
 def create_current_weather_image(parent, filename, ui_theme="light"):
     """Create a large image for current weather conditions."""

@@ -18,7 +18,6 @@ from ui.widgets.images import (
     get_icon_path,
     reload_svg_widgets,
     reload_button_icons,
-    reload_radio_icons
 )
 
 class MainController:

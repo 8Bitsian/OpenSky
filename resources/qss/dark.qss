@@ -17,11 +17,11 @@ QRadioButton::indicator {
 }
 
 QRadioButton::indicator:unchecked {
-    image: url("@RADIO_UNCHEKCED@")
+    image: url("@RADIO_UNCHECKED@")
 }
 
 QRadioButton::indicator:checked {
-    image: url("@RADIO_CHEKCED@")
+    image: url("@RADIO_CHECKED@")
 }
 
 QDialogButtonBox {

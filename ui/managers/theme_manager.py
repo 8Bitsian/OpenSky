@@ -7,11 +7,15 @@ from PyQt6.QtWidgets import QMessageBox
 
 # Global constants
 THEME_ROOT = Path(__file__).resolve().parents[2] / "resources"
-ICON_ROOT = THEME_ROOT / "icons" 
 
 FONTS = {
     "DISPLAY_FONT": "Bungee-Regular.ttf",
     "MONO_FONT": "OxygenMono-Regular.ttf"
+}
+
+ICONS = {
+    "@RADIO_UNCHECKED@": "radio-unchecked.svg",
+    "@RADIO_CHECKED@": "radio-checked.svg",
 }
 
 COLORS = {
@@ -23,37 +27,31 @@ COLORS = {
 }
 
 class ThemeManager:
+    @staticmethod
     def theme_manager(app, theme_name="light", parent=None):
         try:
-            font_families = {}
+            stylesheet = (
+                THEME_ROOT / "qss" / f"{theme_name}.qss"
+            ).read_text(encoding="utf-8")
 
             for token, filename in FONTS.items():
                 font_path = THEME_ROOT / "fonts" / filename
                 font_id = QFontDatabase.addApplicationFont(str(font_path))
-
                 if font_id == -1:
                     raise OSError(f"Could not load font: {font_path}")
 
-                font_families[token] = QFontDatabase.applicationFontFamilies(font_id)[0]
-                
-            qss_path = THEME_ROOT / "qss" / f"{theme_name}.qss"
-            stylesheet = qss_path.read_text(encoding="utf-8")
+                font_family = QFontDatabase.applicationFontFamilies(font_id)[0]
+                stylesheet = stylesheet.replace(f"@{token}@", font_family)
 
-            for token, family in font_families.items():
-                stylesheet = stylesheet.replace(f"@{token}@", family)
+            for token, color in COLORS.items():
+                stylesheet = stylesheet.replace(f"@{token}@", color)
 
-            for name, color in COLORS.items():
-                stylesheet = stylesheet.replace(f"@{name}@", color)
+            icon_theme = "dark" if theme_name == "light" else "light"
+            ICON_ROOT = THEME_ROOT / "icons" / icon_theme
 
-            stylesheet = stylesheet.replace(
-                "@RADIO_UNCHEKCED@",
-                (ICON_ROOT / theme_name / "radio-unchecked.svg").as_posix()
-            )
-
-            stylesheet = stylesheet.replace(
-                "@RADIO_CHEKCED@",
-                (ICON_ROOT / theme_name / "radio-checked.svg").as_posix()
-            )
+            for token, filename in ICONS.items():
+                icon_path = (ICON_ROOT / filename).as_posix()
+                stylesheet = stylesheet.replace(f"@{token}@", icon_path)
 
             app.setStyleSheet(stylesheet)
             return True
