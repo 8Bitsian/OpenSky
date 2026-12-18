@@ -139,8 +139,8 @@ class MainController:
             tile["forecast_icon"].load(str(icon_path))
             
             tile["forecast_date"].setText(date.strftime("%a %d"))
-            tile["forecast_high"].setText(f"High {high:.1f} {unit}")
-            tile["forecast_low"].setText(f"Low {low:.1f} {unit}")
+            tile["forecast_high"].setText(f"H: {high:.1f} {unit}")
+            tile["forecast_low"].setText(f"L: {low:.1f} {unit}")
             tile["container"].setVisible(True)
 
     def show_error(self, message):

@@ -1,5 +1,5 @@
 # Third party imports
-from PyQt6.QtWidgets import QVBoxLayout, QHBoxLayout, QGridLayout
+from PyQt6.QtWidgets import QVBoxLayout, QHBoxLayout
 from PyQt6.QtCore import Qt
 
 # Global variables
@@ -54,20 +54,19 @@ def create_forecast_layout(widgets):
     return current_forecast
 
 def create_tile_layout(widgets):
-    """Create a grid box layout manager for the forecast detail tiles."""
-    tile_layout = QGridLayout(widgets["container"])
-    tile_layout.setContentsMargins(6, 8, 6, 8)
-    tile_layout.setSpacing(4)
+    """Create a vertical box layout manager for the forecast detail tiles."""
+    tile_layout = QVBoxLayout(widgets["container"])
+    tile_layout.setAlignment(CENTER)
 
-    tile_layout.addWidget(widgets["forecast_date"], 0, 0, alignment=CENTER)
-    tile_layout.addWidget(widgets["forecast_icon"], 1, 0, alignment=CENTER)
-    tile_layout.addWidget(widgets["forecast_high"], 0, 1, alignment=CENTER)
-    tile_layout.addWidget(widgets["forecast_low"], 1, 1, alignment=CENTER)
+    tile_layout.addWidget(widgets["forecast_date"], alignment=CENTER)
+    tile_layout.addWidget(widgets["forecast_icon"], alignment=CENTER)
+    tile_layout.addWidget(widgets["forecast_high"], alignment=CENTER)
+    tile_layout.addWidget(widgets["forecast_low"], alignment=CENTER)
 
     return widgets["container"]
 
 def create_fiveday_layout(widgets):
-    """Create a horizontal layout manager for the five-day forecast tiles."""
+    """Create a horizontal box layout manager for the five-day forecast tiles."""
     forecast_layout = QHBoxLayout()
     forecast_layout.setContentsMargins(0, 0, 0, 0)
     forecast_layout.setSpacing(8)
