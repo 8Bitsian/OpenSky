@@ -17,7 +17,7 @@ def create_button(
     text="",
     icon_filename=None,
     ui_theme="light",
-    icon_size=(24, 24)
+    icon_size=(32, 32)
 ):
     """Create a button object w/specific parameters"""
     # Create button object
