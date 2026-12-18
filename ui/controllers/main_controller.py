@@ -17,7 +17,8 @@ from ui.widgets.images import (
     weather_icon_filename,
     get_icon_path,
     reload_svg_widgets,
-    reload_button_icons
+    reload_button_icons,
+    reload_radio_icons
 )
 
 class MainController:
@@ -89,7 +90,7 @@ class MainController:
         is_day = current["sys"]["sunrise"] <= now < current["sys"]["sunset"]
 
         filename = weather_icon_filename(condition, is_day)
-        icon_path = get_icon_path(filename)
+        icon_path = get_icon_path(filename, self.theme_mode)
         self.current_image.load(str(icon_path))
         self.current_image.setProperty("iconFileName", filename)
 
@@ -136,7 +137,7 @@ class MainController:
             forecast_condition, forecast_is_day = Counter(day["icons"]).most_common(1)[0][0]
 
             filename = weather_icon_filename(forecast_condition, forecast_is_day)
-            icon_path = get_icon_path(filename)
+            icon_path = get_icon_path(filename, self.theme_mode)
             tile["forecast_icon"].load(str(icon_path))
             tile["forecast_icon"].setProperty("iconFileName", filename)
             
@@ -152,8 +153,11 @@ class MainController:
     def switch_theme(self):
         next_theme = "dark" if self.theme_mode == "light" else "light"
 
-        if ThemeManager.theme_manager(QApplication.instance(), next_theme, self.window):
-            reload_svg_widgets(self.window, next_theme)
-            reload_button_icons(self.window, next_theme)
+        if ThemeManager.theme_manager(
+            QApplication.instance(), next_theme, self.window
+        ):
             self.theme_mode = next_theme
             self.settings.setValue("theme", next_theme)
+
+            reload_svg_widgets(self.window, next_theme)
+            reload_button_icons(self.window, next_theme)

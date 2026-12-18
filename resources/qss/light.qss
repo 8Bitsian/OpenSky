@@ -4,7 +4,6 @@ QWidget {
 }
 
 QPushButton {
-    border: 3px solid @PALE_SKY@;
     padding: 6px;
 }
 
@@ -12,8 +11,20 @@ QRadioButton {
     padding: 6px;
 }
 
+QRadioButton::indicator {
+    width: 32px;
+    height: 32px;
+}
+
+QRadioButton::indicator:unchecked {
+    image: url("@RADIO_UNCHEKCED@")
+}
+
+QRadioButton::indicator:checked {
+    image: url("@RADIO_CHEKCED@")
+}
+
 QDialogButtonBox {
-    color: @INK_BLACK@;
     padding: 6px;
 }
 

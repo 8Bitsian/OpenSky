@@ -7,6 +7,7 @@ from PyQt6.QtWidgets import QMessageBox
 
 # Global constants
 THEME_ROOT = Path(__file__).resolve().parents[2] / "resources"
+ICON_ROOT = THEME_ROOT / "icons" 
 
 FONTS = {
     "DISPLAY_FONT": "Bungee-Regular.ttf",
@@ -43,6 +44,16 @@ class ThemeManager:
 
             for name, color in COLORS.items():
                 stylesheet = stylesheet.replace(f"@{name}@", color)
+
+            stylesheet = stylesheet.replace(
+                "@RADIO_UNCHEKCED@",
+                (ICON_ROOT / theme_name / "radio-unchecked.svg").as_posix()
+            )
+
+            stylesheet = stylesheet.replace(
+                "@RADIO_CHEKCED@",
+                (ICON_ROOT / theme_name / "radio-checked.svg").as_posix()
+            )
 
             app.setStyleSheet(stylesheet)
             return True

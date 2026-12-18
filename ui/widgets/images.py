@@ -6,7 +6,7 @@ from PyQt6.QtCore import QSize
 from PyQt6.QtGui import QIcon
 from PyQt6.QtWidgets import (
     QSizePolicy,
-    QPushButton
+    QAbstractButton
 )
 from PyQt6.QtSvgWidgets import QSvgWidget
 
@@ -25,6 +25,24 @@ def load_icon(filename, ui_theme="light"):
 
     if icon.isNull():
         print(f"Could not load icon: {icon_path}")
+
+    return icon
+
+def load_radio_icon(ui_theme="light"):
+    """Load unchecked and checked SVGs as the radio button's on/off states."""
+    icon = QIcon()
+
+    icon.addFile(
+        str(get_icon_path("radio-unchecked.svg", ui_theme)),
+        mode=QIcon.Mode.Normal,
+        state=QIcon.State.Off
+    )
+
+    icon.addFile(
+        str(get_icon_path("radio-checked.svg", ui_theme)),
+        mode=QIcon.Mode.Normal,
+        state=QIcon.State.On
+    )
 
     return icon
 
@@ -56,10 +74,16 @@ def reload_svg_widgets(root_widget, ui_theme):
 
 def reload_button_icons(root_widget, ui_theme):
     """Relaod SVG icons on utility buttons."""
-    for button in root_widget.findChildren(QPushButton):
+    for button in root_widget.findChildren(QAbstractButton):
         filename = button.property("iconFileName")
         if filename:
             button.setIcon(load_icon(filename, ui_theme))
+
+def reload_radio_icons(root_widget, ui_theme):
+    """Relaod SVG icons on radio buttons."""
+    for button in root_widget.findChildren(QAbstractButton):
+        if button.property("isRadioIcon"):
+            button.setIcon(load_radio_icon(ui_theme))
 
 def create_current_weather_image(parent, filename, ui_theme="light"):
     """Create a large image for current weather conditions."""
