@@ -30,11 +30,15 @@ class MainWindow(QMainWindow):
         # Basic main window description
         self.setWindowTitle("OpenSky Weather Forecast")
         self.resize(400, 800)
-        # Image sourced from https://feathericons.com/
-        self.setWindowIcon(load_icon("drizzle.svg"))
-        
+
         # Basic settings window 
         self.settings = QSettings("YourName", "DesktopWeather")
+
+        # Saved theme value
+        self.ui_theme = self.settings.value("theme", "light", type=str)
+
+        # Image sourced from https://feathericons.com/
+        self.setWindowIcon(load_icon("drizzle.svg", self.ui_theme))
         
         # Create a generic widget for the layout manager
         central_widget = QWidget(self)
@@ -42,9 +46,13 @@ class MainWindow(QMainWindow):
         # Create main window title label object
         self.main_title = create_app_title(central_widget)
         # Create theme button object
-        self.theme_button = create_theme_button(central_widget)
+        self.theme_button = create_theme_button(
+            central_widget, ui_theme="light"
+        )
         # Create settings button object
-        self.settings_button = create_settings_button(central_widget)
+        self.settings_button = create_settings_button(
+            central_widget, ui_theme="light"
+        )
 
         # Create main weather-state svg object
         self.current_image = create_current_weather_image(central_widget, "drizzle.svg")

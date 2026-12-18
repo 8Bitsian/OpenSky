@@ -4,7 +4,6 @@ QWidget {
 }
 
 QPushButton {
-    background-color: @SUN_GOLD@;
     border: 3px solid @PALE_SKY@;
     padding: 6px;
 }

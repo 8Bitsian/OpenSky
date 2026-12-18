@@ -14,10 +14,10 @@ from ui.managers.theme_manager import ThemeManager
 from services.weather_worker import WeatherWorker
 from ui.dialogs.settings_window import SettingsWindow
 from ui.widgets.images import (
-    load_icon,
     weather_icon_filename,
     get_icon_path,
-    reload_svg_widgets
+    reload_svg_widgets,
+    reload_button_icons
 )
 
 class MainController:
@@ -154,5 +154,6 @@ class MainController:
 
         if ThemeManager.theme_manager(QApplication.instance(), next_theme, self.window):
             reload_svg_widgets(self.window, next_theme)
+            reload_button_icons(self.window, next_theme)
             self.theme_mode = next_theme
             self.settings.setValue("theme", next_theme)

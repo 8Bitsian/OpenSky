@@ -4,7 +4,10 @@ from pathlib import Path
 # Third party imports
 from PyQt6.QtCore import QSize
 from PyQt6.QtGui import QIcon
-from PyQt6.QtWidgets import QSizePolicy
+from PyQt6.QtWidgets import (
+    QSizePolicy,
+    QPushButton
+)
 from PyQt6.QtSvgWidgets import QSvgWidget
 
 # Global variables
@@ -45,10 +48,18 @@ def create_svg_widget(parent, filename, object_name, width, height, ui_theme="li
     return svg
 
 def reload_svg_widgets(root_widget, ui_theme):
+    """Relaod SVG icons for current and five-day forecast weather conditions."""
     for svg in root_widget.findChildren(QSvgWidget):
         filename = svg.property("iconFileName")
         if filename:
             svg.load(str(get_icon_path(filename, ui_theme)))
+
+def reload_button_icons(root_widget, ui_theme):
+    """Relaod SVG icons on utility buttons."""
+    for button in root_widget.findChildren(QPushButton):
+        filename = button.property("iconFileName")
+        if filename:
+            button.setIcon(load_icon(filename, ui_theme))
 
 def create_current_weather_image(parent, filename, ui_theme="light"):
     """Create a large image for current weather conditions."""

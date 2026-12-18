@@ -1,4 +1,5 @@
 # Third party imports
+from PyQt6.QtCore import QSize
 from PyQt6.QtWidgets import (
     QButtonGroup,
     QDialogButtonBox,
@@ -6,13 +7,30 @@ from PyQt6.QtWidgets import (
     QRadioButton
 )
 
-def create_button(parent, object_name, on_click=None, text=""):
+# Local library imports
+from ui.widgets.images import load_icon
+
+def create_button(
+    parent,
+    object_name,
+    on_click=None,
+    text="",
+    icon_filename=None,
+    ui_theme="light",
+    icon_size=(24, 24)
+):
     """Create a button object w/specific parameters"""
     # Create button object
     button = QPushButton(text, parent)
     # Set object name for reference in style sheet
     button.setObjectName(object_name)
 
+    # Connect the icon file to a module
+    if icon_filename is not None:
+        button.setProperty("iconFileName", icon_filename)
+        button.setIcon(load_icon(icon_filename, ui_theme))
+        button.setIconSize(QSize(*icon_size))
+        
     # Connect the button object to a module when clicked
     if on_click is not None:
         button.clicked.connect(on_click)
@@ -28,13 +46,25 @@ def create_radio_button(parent, object_name, text=""):
 
     return radio
 
-def create_theme_button(parent, switch_theme=None):
+def create_theme_button(parent, switch_theme=None, ui_theme="light"):
     """Create the theme button to enter the city name."""
-    return create_button(parent, "theme_button", switch_theme)
+    return create_button(
+        parent,
+        "theme_button",
+        on_click=switch_theme,
+        icon_filename="mode.svg",
+        ui_theme=ui_theme,
+    )
 
-def create_settings_button(parent, open_settings=None):
+def create_settings_button(parent, open_settings=None, ui_theme="light"):
     """Create the settings button to enter the city name."""
-    return create_button(parent, "settings_button", open_settings)
+    return create_button(
+        parent,
+        "settings_button",
+        on_click=open_settings,
+        icon_filename="settings.svg",
+        ui_theme=ui_theme,
+    )
 
 def create_celsius_button(parent):
     """ Create the celsius unit radio button."""
