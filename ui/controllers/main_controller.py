@@ -36,7 +36,7 @@ class MainController:
             self.unit_mode = "metric"
 
         self.theme_mode = settings.value("theme", "light")
-        if self.theme_mode not in ("dark"):
+        if self.theme_mode not in ("light", "dark"):
             self.theme_mode = "light"
 
         self.worker = None
@@ -90,7 +90,8 @@ class MainController:
 
         filename = weather_icon_filename(condition, is_day)
         icon_path = get_icon_path(filename)
-        self.current_image = load_icon(str(icon_path))
+        self.current_image.load(str(icon_path))
+        self.current_image.setProperty("iconFileName", filename)
 
         unit = self.temperature_unit()    
         temp = current["main"]["temp"]
@@ -137,6 +138,7 @@ class MainController:
             filename = weather_icon_filename(forecast_condition, forecast_is_day)
             icon_path = get_icon_path(filename)
             tile["forecast_icon"].load(str(icon_path))
+            tile["forecast_icon"].setProperty("iconFileName", filename)
             
             tile["forecast_date"].setText(date.strftime("%a %d"))
             tile["forecast_high"].setText(f"H: {high:.1f}{unit}")
