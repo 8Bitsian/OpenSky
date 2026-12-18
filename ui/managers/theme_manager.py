@@ -18,7 +18,7 @@ COLORS = {
     "JET_BLACK": "#1E314A",
     "PALE_SKY": "#D3DFED",
     "STAR_GOLD": "#FFF07C",
-    "SUN_GOLD": "#F5C000"
+    "SUN_GOLD": "#EFA400"
 }
 
 class ThemeManager:
