@@ -46,12 +46,12 @@ class ThemeManager:
             for token, color in COLORS.items():
                 stylesheet = stylesheet.replace(f"@{token}@", color)
 
-            icon_theme = "dark" if theme_name == "light" else "light"
-            ICON_ROOT = THEME_ROOT / "icons" / icon_theme
+            ICON_THEME = "dark" if theme_name == "light" else "light"
+            ICON_ROOT = THEME_ROOT / "icons" / ICON_THEME
 
             for token, filename in ICONS.items():
                 icon_path = (ICON_ROOT / filename).as_posix()
-                stylesheet = stylesheet.replace(f"@{token}@", icon_path)
+                stylesheet = stylesheet.replace(token, icon_path)
 
             app.setStyleSheet(stylesheet)
             return True
