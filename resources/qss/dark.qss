@@ -1,12 +1,11 @@
 QWidget {
-    background-color: #0D1321;
-    color: #CCE6F4;
+    background-color: @JET_BLACK@;
+    color: @PALE_SKY@;
 }
 
 QPushButton {
-    background-color: #FFF07C;
-    color: #252E3C;
-    border: 3px solid #252E3C;
+    background-color: @STAR_GOLD@;
+    border: 3px solid @JET_BLACK@;
     padding: 6px;
 }
 
@@ -15,12 +14,37 @@ QRadioButton {
 }
 
 QDialogButtonBox {
-    color: #252E3C;
+    color: @JET_BLACK@;
     padding: 6px;
 }
 
 QLineEdit, QListWidget {
-    background-color: #FFF07C;
-    color: #252E3C;
-    border: 3px solid #252E3C;
+    background-color: @STAR_GOLD@;
+    color: @JET_BLACK@;
+    border: 3px solid @JET_BLACK@;
+}
+
+QLabel#app_title, #dialog_title {
+    font-family: @DISPLAY_FONT@;
+    font-size: 32pt;
+}
+
+QLabel#city_label, #temp_label {
+    font-family: @DISPLAY_FONT@;
+    font-size: 24pt;
+}
+
+QLabel#forecast_date {
+    font-family: @DISPLAY_FONT@;
+    font-size: 16pt;
+}
+
+QLabel#desc_label {
+    font-family: @MONO_FONT@;
+    font-size: 16pt;
+}
+
+QLabel#forecast_high, #forecast_low {
+    font-family: @MONO_FONT@;
+    font-size: 12pt;
 }

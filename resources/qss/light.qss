@@ -1,17 +1,50 @@
 QWidget {
-    background-color: #CCE6F4;
-    color: #0D1321;
+    background-color: @PALE_SKY@;
+    color: @INK_BLACK@;
 }
 
 QPushButton {
-    background-color: #252E3C;
-    color: #0D1321;
-    border: 1px solid #FFF07C;
+    background-color: @SUN_GOLD@;
+    border: 3px solid @PALE_SKY@;
+    padding: 6px;
+}
+
+QRadioButton {
+    padding: 6px;
+}
+
+QDialogButtonBox {
+    color: @INK_BLACK@;
     padding: 6px;
 }
 
 QLineEdit, QListWidget {
-    background-color: #252E3C;
-    color: #0D1321;
-    border: 1px solid #FFF07C;
+    background-color: @SUN_GOLD@;
+    color: @INK_BLACK@;
+    border: 3px solid @INK_BLACK@;
+}
+
+QLabel#app_title, #dialog_title {
+    font-family: @DISPLAY_FONT@;
+    font-size: 32pt;
+}
+
+QLabel#city_label, #temp_label {
+    font-family: @DISPLAY_FONT@;
+    font-size: 24pt;
+}
+
+QLabel#forecast_date {
+    font-family: @DISPLAY_FONT@;
+    font-size: 16pt;
+}
+
+QLabel#desc_label {
+    font-family: @MONO_FONT@;
+    font-size: 16pt;
+}
+
+QLabel#forecast_high, #forecast_low {
+    font-family: @MONO_FONT@;
+    font-size: 12pt;
 }

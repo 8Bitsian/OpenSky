@@ -34,7 +34,7 @@ class SettingsWindow(QDialog):
         self.setWindowTitle("OpenSky - Settings")
         # Image sourced from https://feathericons.com/
         self.setWindowIcon(load_icon("drizzle.svg"))
-        self.resize(250, 150)
+        self.resize(275, 215)
 
         # Create a generic widget for the layout manager
         central_widget = QWidget(self)

@@ -97,8 +97,8 @@ class MainController:
         feels_like = current["main"]["feels_like"]
         
         self.city_title.setText(current["name"])
-        self.main_temp.setText(f"{temp:.1f} {unit}")
-        self.main_desc.setText( f"{condition.capitalize()}\n Feels like {feels_like:.1f} {unit}")
+        self.main_temp.setText(f"{temp:.1f}{unit}")
+        self.main_desc.setText( f"{condition.capitalize()}\nFeels like {feels_like:.1f}{unit}")
 
     def show_five_day_forecast(self, forecast):
         unit = self.temperature_unit()
@@ -139,8 +139,8 @@ class MainController:
             tile["forecast_icon"].load(str(icon_path))
             
             tile["forecast_date"].setText(date.strftime("%a %d"))
-            tile["forecast_high"].setText(f"H: {high:.1f} {unit}")
-            tile["forecast_low"].setText(f"L: {low:.1f} {unit}")
+            tile["forecast_high"].setText(f"H: {high:.1f}{unit}")
+            tile["forecast_low"].setText(f"L: {low:.1f}{unit}")
             tile["container"].setVisible(True)
 
     def show_error(self, message):

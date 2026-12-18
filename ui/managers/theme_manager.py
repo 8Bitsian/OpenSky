@@ -8,30 +8,47 @@ from PyQt6.QtWidgets import QMessageBox
 # Global constants
 THEME_ROOT = Path(__file__).resolve().parents[2] / "resources"
 
+FONTS = {
+    "DISPLAY_FONT": "Bungee-Regular.ttf",
+    "MONO_FONT": "OxygenMono-Regular.ttf"
+}
+
+COLORS = {
+    "INK_BLACK": "#0D1221",
+    "JET_BLACK": "#1E314A",
+    "PALE_SKY": "#D3DFED",
+    "STAR_GOLD": "#FFF07C",
+    "SUN_GOLD": "#F5C000"
+}
+
 class ThemeManager:
     def theme_manager(app, theme_name="light", parent=None):
-        font_names = (
-            "Bungee-Regular.ttf",
-            "ClimateCrisis-Regular.ttf",
-            "OxygenMono-Regular.ttf"
-        )
-
         try:
-            for name in font_names:
-                font_path = THEME_ROOT / "fonts" / name
+            font_families = {}
+
+            for token, filename in FONTS.items():
+                font_path = THEME_ROOT / "fonts" / filename
                 font_id = QFontDatabase.addApplicationFont(str(font_path))
 
                 if font_id == -1:
                     raise OSError(f"Could not load font: {font_path}")
 
+                font_families[token] = QFontDatabase.applicationFontFamilies(font_id)[0]
+                
             qss_path = THEME_ROOT / "qss" / f"{theme_name}.qss"
             stylesheet = qss_path.read_text(encoding="utf-8")
+
+            for token, family in font_families.items():
+                stylesheet = stylesheet.replace(f"@{token}@", family)
+
+            for name, color in COLORS.items():
+                stylesheet = stylesheet.replace(f"@{name}@", color)
+
+            app.setStyleSheet(stylesheet)
+            return True
 
         except OSError as error:
             QMessageBox.warning(
                 parent, "Theme Error", f"Could not load theme:\n{error}"
             )
             return False
-
-        app.setStyleSheet(stylesheet)
-        return True
