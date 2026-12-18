@@ -56,7 +56,7 @@ def create_current_weather_image(parent, filename, ui_theme="light"):
 
 def create_forecast_weather_image(parent, filename, day_index, ui_theme="light"):
     """Create a small image for forecast day conditions"""
-    return create_svg_widget(parent, filename, "forecast_weather_image", 32, 32, ui_theme)
+    return create_svg_widget(parent, filename, "forecast_weather_image", 64, 64, ui_theme)
 
 def weather_icon_filename(condition, is_day=True):
     """Determine which svg image to load depending on the weather condition."""

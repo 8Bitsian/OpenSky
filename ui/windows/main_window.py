@@ -48,7 +48,6 @@ class MainWindow(QMainWindow):
 
         # Create main weather-state svg object
         self.current_image = create_current_weather_image(central_widget, "drizzle.svg")
-        self.current_image.setFixedSize(64, 64)
         # Create main city name label object
         self.city_name_label = create_city_name(central_widget)
         # Create main current temperature label object
