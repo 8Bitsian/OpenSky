@@ -12,6 +12,7 @@ QWidget#main_background, #settings_background {
 
 QPushButton {
     padding: 6px;
+    background-color: @INK_BLACK@;
 }
 
 QRadioButton {
@@ -33,6 +34,7 @@ QRadioButton::indicator:checked {
 
 QDialogButtonBox {
     padding: 6px;
+    background-color: @INK_BLACK@;
 }
 
 QLineEdit, QListWidget {

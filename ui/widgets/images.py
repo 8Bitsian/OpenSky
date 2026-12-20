@@ -4,10 +4,7 @@ from pathlib import Path
 # Third party imports
 from PyQt6.QtCore import QSize
 from PyQt6.QtGui import QIcon
-from PyQt6.QtWidgets import (
-    QSizePolicy,
-    QAbstractButton
-)
+from PyQt6.QtWidgets import QSizePolicy
 from PyQt6.QtSvgWidgets import QSvgWidget
 
 # Global variables
@@ -54,9 +51,9 @@ def reload_svg_widgets(root_widget, ui_theme):
         if filename:
             svg.load(str(get_icon_path(filename, ui_theme)))
 
-def reload_button_icons(root_widget, ui_theme):
-    """Relaod SVG icons on utility buttons."""
-    for button in root_widget.findChildren(QAbstractButton):
+def reload_button_icons(buttons, ui_theme):
+    """Relaod SVG icons on utility buttons that have an iconFileName property."""
+    for button in buttons:
         filename = button.property("iconFileName")
         if filename:
             button.setIcon(load_icon(filename, ui_theme))

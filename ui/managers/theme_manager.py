@@ -22,7 +22,7 @@ COLORS = {
     "INK_BLACK": "#0D1221",
     "JET_BLACK": "#1E314A",
     "PALE_SKY": "#D3DFED",
-    "BRIGHT_SKY": "#30BCED",
+    "BRIGHT_SKY": "#52C4EE",
     "STAR_GOLD": "#FFF07C",
     "SUN_GOLD": "#EFA400"
 }

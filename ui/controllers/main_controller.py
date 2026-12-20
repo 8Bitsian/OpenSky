@@ -31,6 +31,8 @@ class MainController:
         self.main_desc = widgets["main_desc"]
         self.current_image = widgets["current_image"]
         self.forecast_tiles = widgets["forecast_tiles"]
+        self.theme_button = widgets["theme_button"]
+        self.settings_button = widgets["settings_button"]
 
         self.unit_mode = settings.value("units", "metric")
         if self.unit_mode not in ("metric", "imperial", "standard"):
@@ -171,4 +173,7 @@ class MainController:
             self.settings.setValue("theme", next_theme)
 
             reload_svg_widgets(self.window, next_theme)
-            reload_button_icons(self.window, next_theme)
+            reload_button_icons(
+                (self.theme_button, self.settings_button),
+                next_theme
+            )
