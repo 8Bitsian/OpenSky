@@ -49,15 +49,15 @@ class MainWindow(QMainWindow):
         self.main_title = create_app_title(central_widget)
         # Create theme button object
         self.theme_button = create_theme_button(
-            central_widget, ui_theme="light"
+            central_widget, ui_theme=self.ui_theme
         )
         # Create settings button object
         self.settings_button = create_settings_button(
-            central_widget, ui_theme="light"
+            central_widget, ui_theme=self.ui_theme
         )
 
         # Create main weather-state svg object
-        self.current_image = create_current_weather_image(central_widget, "drizzle.svg")
+        self.current_image = create_current_weather_image(central_widget, "drizzle.svg", ui_theme=self.ui_theme)
         # Create main city name label object
         self.city_name_label = create_city_name(central_widget)
         # Create main current temperature label object

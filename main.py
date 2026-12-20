@@ -2,6 +2,7 @@
 import sys
 
 # Third-party imports
+from PyQt6.QtCore import QSettings
 from PyQt6.QtWidgets import QApplication
 
 # Local library imports
@@ -12,7 +13,10 @@ def main():
     """Starting function for every program."""
     app = QApplication(sys.argv)
 
-    ThemeManager.theme_manager(app, "light")
+    settings = QSettings("YourName", "DesktopWeather")
+    theme = settings.value("theme", "light", type=str)
+
+    ThemeManager.theme_manager(app, theme)
 
     window = MainWindow()
     window.show()
