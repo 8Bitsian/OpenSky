@@ -42,6 +42,7 @@ class SettingsWindow(QDialog):
 
         # Create a generic widget for the layout manager
         central_widget = QWidget(self)
+        # central_widget.setObjectName("settings_background")
         
         # Create settings window title label object
         self.dialog_title = create_dialog_title(central_widget)

@@ -29,7 +29,7 @@ class MainWindow(QMainWindow):
 
         # Basic main window description
         self.setWindowTitle("OpenSky Weather Forecast")
-        self.resize(400, 800)
+        self.resize(400, 650)
 
         # Basic settings window 
         self.settings = QSettings("YourName", "DesktopWeather")
@@ -42,6 +42,7 @@ class MainWindow(QMainWindow):
         
         # Create a generic widget for the layout manager
         central_widget = QWidget(self)
+        central_widget.setObjectName("main_background")
 
         # Create main window title label object
         self.main_title = create_app_title(central_widget)
