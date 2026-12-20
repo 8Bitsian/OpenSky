@@ -11,8 +11,23 @@ QWidget#main_background, #settings_background {
 }
 
 QPushButton {
-    padding: 6px;
+    padding: 6px 12px;
     background-color: @BRIGHT_SKY@;
+    border: none;
+    border-radius: 0;
+}
+
+QPushButton:hover {
+    background-color: @PALE_SKY@;
+}
+
+QPushButton:pressed {
+    background-color: @SUN_GOLD@;
+}
+
+QPushButton:disabled {
+    color: #777777;
+    background-color: #cccccc;
 }
 
 QRadioButton {
@@ -38,9 +53,9 @@ QDialogButtonBox {
 }
 
 QLineEdit, QListWidget {
-    background-color: @SUN_GOLD@;
-    color: @INK_BLACK@;
-    border: 3px solid @INK_BLACK@;
+    background-color: @PALE_SKY@;
+    color: @JET_BLACK@;
+    border: 3px solid @BRIGHT_SKY@;
 }
 
 QLabel#app_title, #dialog_title {
