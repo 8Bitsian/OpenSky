@@ -1,4 +1,5 @@
 # Standard library imports
+from PyQt6.QtGui import QGuiApplication
 from collections import Counter, defaultdict
 from datetime import datetime, timedelta, timezone
 
@@ -40,6 +41,17 @@ class MainController:
             self.theme_mode = "light"
 
         self.worker = None
+
+    def center_on_screen(window):
+        """Center the main window and setttings dialog on the primary screen."""
+        screen = window.screen() or QGuiApplication.primaryScreen()
+        if screen is None:
+            return
+
+        available = screen.availableGeometry()
+        frame = window.frameGeometry()
+        frame.moveCenter(available.center())
+        window.move(frame.topLeft())
 
     def fetch_weather(self):
         api_key = str(self.settings.value("api_key", "") or "").strip()

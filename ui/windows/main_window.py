@@ -29,7 +29,8 @@ class MainWindow(QMainWindow):
 
         # Basic main window description
         self.setWindowTitle("OpenSky Weather Forecast")
-        self.resize(400, 650)
+        self.setFixedSize(600, 650)
+        MainController.center_on_screen(self)
 
         # Basic settings window 
         self.settings = QSettings("YourName", "DesktopWeather")

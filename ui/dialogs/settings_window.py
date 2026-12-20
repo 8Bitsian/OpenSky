@@ -31,8 +31,14 @@ class SettingsWindow(QDialog):
         self.settings = settings
 
         # Basic main window description
-        self.setWindowTitle("OpenSky - Settings")
-        self.resize(325, 215)
+        self.setWindowTitle("OpenSky Settings")
+        self.setFixedSize(325, 215)
+
+        # Center settings window on top of the main window
+        if parent is not None:
+            dialog_frame = self.frameGeometry()
+            dialog_frame.moveCenter(parent.frameGeometry().center())
+            self.move(dialog_frame.topLeft())
 
         # Saved theme value
         self.ui_theme = self.settings.value("theme", "light", type=str)
