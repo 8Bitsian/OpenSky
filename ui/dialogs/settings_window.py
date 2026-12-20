@@ -32,7 +32,7 @@ class SettingsWindow(QDialog):
 
         # Basic main window description
         self.setWindowTitle("OpenSky Settings")
-        self.setFixedSize(325, 215)
+        self.setFixedSize(320, 215)
 
         # Center settings window on top of the main window
         if parent is not None:
