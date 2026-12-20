@@ -113,10 +113,24 @@ def create_unit_group(parent, buttons, on_unit_change=None):
 
     return group
 
-def create_settings_dialog_buttons(parent):
+def create_settings_dialog_buttons(parent, ui_theme="light"):
     """Create Save and Cancel buttons for a settings dialog window."""
-    return QDialogButtonBox(
+    button_box = QDialogButtonBox(
         QDialogButtonBox.StandardButton.Save
         | QDialogButtonBox.StandardButton.Cancel,
         parent,
     )
+
+    icon_size = QSize(24, 24)
+
+    save_button = button_box.button(QDialogButtonBox.StandardButton.Save)
+    save_button.setProperty("iconFileName", "save.svg")
+    save_button.setIcon(load_icon("save.svg", ui_theme))
+    save_button.setIconSize(icon_size)
+
+    cancel_button = button_box.button(QDialogButtonBox.StandardButton.Cancel)
+    cancel_button.setProperty("iconFileName", "cancel.svg")
+    cancel_button.setIcon(load_icon("cancel.svg", ui_theme))
+    cancel_button.setIconSize(icon_size)
+
+    return button_box

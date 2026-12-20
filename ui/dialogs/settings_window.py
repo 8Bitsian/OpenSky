@@ -109,7 +109,7 @@ class SettingsWindow(QDialog):
 
         self.unit_options[self.controller.unit_mode].setChecked(True)
 
-        self.dialog_buttons = create_settings_dialog_buttons(self)
+        self.dialog_buttons = create_settings_dialog_buttons(self, ui_theme=self.ui_theme)
         self.dialog_buttons.accepted.connect(self.controller.save_settings)
         self.dialog_buttons.rejected.connect(self.reject)
 
