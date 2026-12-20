@@ -120,17 +120,14 @@ def create_settings_dialog_buttons(parent, ui_theme="light"):
         | QDialogButtonBox.StandardButton.Cancel,
         parent,
     )
-
-    icon_size = QSize(24, 24)
-
-    save_button = button_box.button(QDialogButtonBox.StandardButton.Save)
-    save_button.setProperty("iconFileName", "save.svg")
-    save_button.setIcon(load_icon("save.svg", ui_theme))
-    save_button.setIconSize(icon_size)
-
-    cancel_button = button_box.button(QDialogButtonBox.StandardButton.Cancel)
-    cancel_button.setProperty("iconFileName", "cancel.svg")
-    cancel_button.setIcon(load_icon("cancel.svg", ui_theme))
-    cancel_button.setIconSize(icon_size)
+    
+    for standard_button, icon_filename in (
+        (QDialogButtonBox.StandardButton.Save, "save.svg"),
+        (QDialogButtonBox.StandardButton.Cancel, "cancel.svg")
+    ):
+        button = button_box.button(standard_button)
+        button.setProperty("iconFileName", icon_filename)
+        button.setIcon(load_icon(icon_filename, ui_theme))
+        button.setIconSize(QSize(24, 24))
 
     return button_box

@@ -53,7 +53,6 @@ def create_settings_button_layout(widgets):
     """Call the add_widgets() function to create a horizontal layout manager for the save and cancel buttons."""
     # Create a horizontal layout manager for the settings buttons bar
     settings_buttons = QHBoxLayout()
-
     settings_buttons.addWidget(widgets["dialog_buttons"])
 
     # Add the settings buttons to the settings layout manager
