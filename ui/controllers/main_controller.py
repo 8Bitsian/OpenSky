@@ -56,6 +56,7 @@ class MainController:
         window.move(frame.topLeft())
 
     def fetch_weather(self):
+        """Get the current most weather data for the forecast."""
         api_key = str(self.settings.value("api_key", "") or "").strip()
         city_name = str(self.settings.value("city", "") or "").strip()
 
@@ -81,12 +82,14 @@ class MainController:
         self.worker.start()
 
     def open_settings(self):
+        """Open the settings dialog window."""
         dialog = SettingsWindow(self.settings, self.window)
         if dialog.exec() == QDialog.DialogCode.Accepted:
             self.unit_mode = self.settings.value("units", "metric")
             self.fetch_weather()
 
     def temperature_unit(self):
+        """Return the appropriate unit depending on the preferred temperature unit."""
         return {
             "metric": "°C",
             "imperial": "°F",
@@ -94,10 +97,12 @@ class MainController:
         }.get(self.unit_mode, "°C")
 
     def show_weather(self, current, forecast):
+        """Acts as a dispatcher for showing the current most weather data."""
         self.show_current_weather(current)
         self.show_five_day_forecast(forecast)
     
     def show_current_weather(self, current):
+        """Get weather data for the current day forecast."""
         condition = current["weather"][0]["description"]
         now = datetime.now(timezone.utc).timestamp()
         is_day = current["sys"]["sunrise"] <= now < current["sys"]["sunset"]
@@ -116,6 +121,7 @@ class MainController:
         self.main_desc.setText( f"{condition.capitalize()}\nFeels like {feels_like:.1f}{unit}")
 
     def show_five_day_forecast(self, forecast):
+        """Get weather data for the five day forecast."""
         unit = self.temperature_unit()
         
         # Forecast timestamps are UTC - shift to city's local time zone prior to grouping by date
@@ -160,10 +166,12 @@ class MainController:
             tile["container"].setVisible(True)
 
     def show_error(self, message):
+        """Show error message if application cannot connect to OpenWeatherMap.org API."""
         self.city_title.setText("Could not load weather.")
         QMessageBox.critical(self.window, "Weather Request Failed", message)
 
     def switch_theme(self):
+        """Switch the application theme if theme button is pressed."""
         next_theme = "dark" if self.theme_mode == "light" else "light"
 
         if ThemeManager.theme_manager(
