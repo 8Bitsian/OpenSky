@@ -1,3 +1,10 @@
+/*
+    This is the light theme for the entire application.
+    Colors were sourced from https://coolors.co/
+    Fonts were sourced from https://fonts.google.com/
+    Icons were sourced from https://fonts.google.com/icons
+*/
+
 QWidget {
     color: @PALE_SKY@;
 }
