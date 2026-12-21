@@ -16,27 +16,10 @@ The first version of the application is now available and additional features ar
 - The [Python]() community for useful libraries and documentation
 - My [Twitch]() community that watched me learn Python and stayed for the development of this project!
 
-## Contributing
+## Preview
 
-If you would also like to add to this project, suggestions, bug reports, and contributions are welcome!
-
-Feel free to follow the steps below to have your tweaks added to the project:
-
-1. Fork the repository
-2. Create a feature branch
-```bash
-git checkout -b feature/your-feature-name
-```
-3. Commit your changes
-```bash
-git commit -m "Add your feature description"
-``*
-```
-4. Push the branch*
-```bash
-git push origin feature/your-feature-name
-```
-5. Open a pull request*
+![OpenSky Application Preview](resources/images/OpenSky-Light-Mode.png)
+![OpenSky Application Preview](resources/images/OpenSky-Dark-Mode.png)
 
 ## Features
 Here is a currated list of all of the available and planned features included within this application:
@@ -63,10 +46,6 @@ Here is a currated list of all of the available and planned features included wi
 - Save multiple cities
 - Display current weather conditions for saved cities
 - Add customizable application themes
-
-## Preview
-
-![OpenSky Application Preview](resources/images/OpenSky-Light-Mode.png)
 
 ## Technologies
 
@@ -95,7 +74,7 @@ Here is a currated list of all of the available and planned features included wi
 
 1. Clone the repository:
 ```bash
-git clone https://github.com/YOUR\_USERNAME/OpenSky.git
+git clone https://github.com/USERNAME/OpenSky.git
 ```
 2. Navigate to the project directory:
 ```bash
@@ -134,6 +113,28 @@ Run the application with:
 ```bash
 python main.py
 ```
+
+## Contributing
+
+If you would also like to add to this project, suggestions, bug reports, and contributions are welcome!
+
+Feel free to follow the steps below to have your tweaks added to the project:
+
+1. Fork the repository
+2. Create a feature branch
+```bash
+git checkout -b feature/your-feature-name
+```
+3. Commit your changes
+```bash
+git commit -m "Add your feature description"
+``*
+```
+4. Push the branch*
+```bash
+git push origin feature/your-feature-name
+```
+5. Open a pull request*
 
 ## License
 
