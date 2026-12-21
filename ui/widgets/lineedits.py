@@ -2,7 +2,7 @@
 from PyQt6.QtWidgets import QLineEdit
 
 def create_textbox(parent, object_name, text="", password=False):
-    """Create a line edit (textbox) object w/specific parameters"""
+    """Create a lineedit (textbox) object w/specific parameters"""
     # Create lineedit object
     textbox = QLineEdit(parent)
     # Set object name for reference in style sheet
@@ -16,9 +16,9 @@ def create_textbox(parent, object_name, text="", password=False):
     return textbox
 
 def create_city_input(parent):
-    """Create the city input textbox."""
+    """Create the city input lineedit (textbox) widget."""
     return create_textbox(parent, "city_input", "Enter City Name")
 
 def create_api_input(parent):
-    """Create the api key input textbox."""
+    """Create the api key input lineedit (textbox) widget."""
     return create_textbox(parent, "api_input", "Enter OpenWeather API Key", password=True)
