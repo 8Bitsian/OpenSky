@@ -8,16 +8,19 @@ from PyQt6.QtWidgets import QMessageBox
 # Global constants
 THEME_ROOT = Path(__file__).resolve().parents[2] / "resources"
 
+# Fonts were sourced from https://fonts.google.com/
 FONTS = {
     "DISPLAY_FONT": "Bungee-Regular.ttf",
     "MONO_FONT": "OxygenMono-Regular.ttf"
 }
 
+# Icons were sourced from https://fonts.google.com/icons
 ICONS = {
     "@RADIO_UNCHECKED@": "radio-unchecked.svg",
     "@RADIO_CHECKED@": "radio-checked.svg",
 }
 
+# Colors were sourced from https://coolors.co/
 COLORS = {
     "INK_BLACK": "#0D1221",
     "JET_BLACK": "#1E314A",
