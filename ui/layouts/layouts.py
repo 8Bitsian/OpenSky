@@ -72,6 +72,7 @@ def create_settings_layout(parent, widgets):
         6 - save button object
         7 - cancel button object
     """
+    
     # Create a vertical layout manager for the main layout of the app
     setting_layout = QVBoxLayout(parent)
     setting_layout.setAlignment(Qt.AlignmentFlag.AlignTop)
