@@ -19,7 +19,7 @@ def create_button(
     ui_theme="light",
     icon_size=(32, 32)
 ):
-    """Create a button object w/specific parameters"""
+    """Create a push button object w/specific parameters"""
     # Create button object
     button = QPushButton(text, parent)
     # Set object name for reference in style sheet
@@ -45,7 +45,7 @@ def create_radio_button(parent, object_name, text="", ui_theme="light"):
     return radio
 
 def create_theme_button(parent, switch_theme=None, ui_theme="light"):
-    """Create the theme button to enter the city name."""
+    """Create the theme button to switch the theme mode from light to dark."""
     return create_button(
         parent,
         "theme_button",
@@ -55,7 +55,7 @@ def create_theme_button(parent, switch_theme=None, ui_theme="light"):
     )
 
 def create_settings_button(parent, open_settings=None, ui_theme="light"):
-    """Create the settings button to enter the city name."""
+    """Create the settings button to show settings dialog window."""
     return create_button(
         parent,
         "settings_button",
@@ -65,7 +65,7 @@ def create_settings_button(parent, open_settings=None, ui_theme="light"):
     )
 
 def create_celsius_button(parent, ui_theme="light"):
-    """ Create the celsius unit radio button."""
+    """Create the Celsius unit radio button."""
     return create_radio_button(
         parent,
         "celsius_button",
@@ -74,7 +74,7 @@ def create_celsius_button(parent, ui_theme="light"):
     )
 
 def create_fahrenheit_button(parent, ui_theme="light"):
-    """ Create the fahrenheit unit radio button."""
+    """Create the Fahrenheit unit radio button."""
     return create_radio_button(
         parent,
         "fahrenheit_button",
@@ -83,7 +83,7 @@ def create_fahrenheit_button(parent, ui_theme="light"):
     )
 
 def create_kelvin_button(parent, ui_theme="light"):
-    """ Create the kelvin unit radio button."""
+    """Create the Kelvin unit radio button."""
     return create_radio_button(
         parent,
         "kelvin_button",
@@ -92,7 +92,7 @@ def create_kelvin_button(parent, ui_theme="light"):
     )
 
 def create_unit_group(parent, buttons, on_unit_change=None):
-    """ Create the temperature-unit radio button group."""
+    """Create the temperature-unit radio button group."""
 
     # Create button group
     group = QButtonGroup(parent)

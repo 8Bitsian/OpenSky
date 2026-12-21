@@ -8,10 +8,8 @@ from PyQt6.QtWidgets import QApplication
 # Local library imports
 from ui.windows.main_window import MainWindow
 from ui.managers.theme_manager import ThemeManager
-from ui.widgets.images import load_icon
 
 def main():
-    """Starting function for every program."""
     app = QApplication(sys.argv)
 
     settings = QSettings("YourName", "DesktopWeather")

@@ -38,7 +38,7 @@ class MainWindow(QMainWindow):
         # Saved theme value
         self.ui_theme = self.settings.value("theme", "light", type=str)
 
-        # Image sourced from https://feathericons.com/
+        # Set the window icon (Image sourced from https://feathericons.com/)
         window_icon = load_icon("drizzle.svg", self.ui_theme)
         self.setWindowIcon(window_icon)
         
