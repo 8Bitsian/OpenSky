@@ -5,8 +5,6 @@ from PyQt6.QtWidgets import (
 )
 
 # Local library imports
-from ui.widgets.images import load_icon
-
 from ui.controllers.settings_controller import SettingsController
 
 from ui.widgets.images import load_icon
