@@ -16,7 +16,7 @@ def get_icon_path(filename, ui_theme="light"):
     return THEME_ROOT / icon_theme / filename
 
 def load_icon(filename, ui_theme="light"):
-    """Load an SVG file into as a QIcon."""
+    """Load an SVG file path as a QIcon widget."""
     icon_path = get_icon_path(filename, ui_theme)
     icon = QIcon(str(icon_path))
 
@@ -26,7 +26,7 @@ def load_icon(filename, ui_theme="light"):
     return icon
 
 def create_svg_widget(parent, filename, object_name, width, height, ui_theme="light"):
-    """Create an SVG Widget w/specified parameters."""
+    """Create an SVG widget w/specified parameters."""
     svg_path = get_icon_path(filename, ui_theme)
     
     if not svg_path.is_file():
@@ -59,15 +59,15 @@ def reload_button_icons(buttons, ui_theme):
             button.setIcon(load_icon(filename, ui_theme))
 
 def create_current_weather_image(parent, filename, ui_theme="light"):
-    """Create a large image for current weather conditions."""
+    """Create a SVG image for current weather conditions."""
     return create_svg_widget(parent, filename, "current_weather_image", 180, 180, ui_theme)
 
 def create_forecast_weather_image(parent, filename, day_index, ui_theme="light"):
-    """Create a small image for forecast day conditions"""
+    """Create a SVG image for forecast day conditions"""
     return create_svg_widget(parent, filename, "forecast_weather_image", 64, 64, ui_theme)
 
 def weather_icon_filename(condition, is_day=True):
-    """Determine which svg image to load depending on the weather condition."""
+    """Determine which SVG widget to load depending on the weather condition."""
     condition = condition.lower()
 
     if "thunder" in condition:
