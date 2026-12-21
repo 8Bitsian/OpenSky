@@ -30,6 +30,7 @@ COLORS = {
 class ThemeManager:
     @staticmethod
     def theme_manager(app, theme_name="light", parent=None):
+        """Controls the overall theme for the application when the theme button is switched on/off."""
         try:
             stylesheet = (
                 THEME_ROOT / "qss" / f"{theme_name}.qss"
