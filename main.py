@@ -8,6 +8,7 @@ from PyQt6.QtWidgets import QApplication
 # Local library imports
 from ui.windows.main_window import MainWindow
 from ui.managers.theme_manager import ThemeManager
+from ui.widgets.images import load_icon
 
 def main():
     """Starting function for every program."""
@@ -24,6 +25,4 @@ def main():
     sys.exit(app.exec())
 
 if __name__ == "__main__":
-    print(f"Running {__name__}\n")
     main()
-    print("Closing program...")

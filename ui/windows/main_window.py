@@ -29,7 +29,7 @@ class MainWindow(QMainWindow):
 
         # Basic main window description
         self.setWindowTitle("OpenSky Weather Forecast")
-        self.setFixedSize(600, 650)
+        self.setFixedSize(625, 650)
         MainController.center_on_screen(self)
 
         # Basic settings window 
@@ -39,7 +39,8 @@ class MainWindow(QMainWindow):
         self.ui_theme = self.settings.value("theme", "light", type=str)
 
         # Image sourced from https://feathericons.com/
-        self.setWindowIcon(load_icon("drizzle.svg", self.ui_theme))
+        window_icon = load_icon("drizzle.svg", self.ui_theme)
+        self.setWindowIcon(window_icon)
         
         # Create a generic widget for the layout manager
         central_widget = QWidget(self)

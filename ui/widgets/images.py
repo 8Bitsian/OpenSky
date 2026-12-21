@@ -20,8 +20,8 @@ def load_icon(filename, ui_theme="light"):
     icon_path = get_icon_path(filename, ui_theme)
     icon = QIcon(str(icon_path))
 
-    if icon.isNull():
-        print(f"Could not load icon: {icon_path}")
+    if not icon_path.is_file() or icon.isNull():
+        raise FileNotFoundError(f"Could not load icon: {icon_path}")
 
     return icon
 
